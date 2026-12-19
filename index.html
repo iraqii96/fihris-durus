@@ -78,8 +78,11 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 <style>
 .sec{font-size:13px;color:var(--mute);font-weight:500;margin:6px 2px 10px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:22px}
-.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:88px}
-.tcard:hover{border-color:var(--acc)}
+.tc{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.tc:hover{border-color:var(--acc)}
+.dlr{display:flex;gap:6px;align-items:center;padding:0 16px 12px;font-size:12.5px;color:var(--mute)}
+.tcard{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:88px}
+.tcard{border:0!important;border-radius:0!important}
 .tcard b{font:700 19px/1.4 "Amiri",serif;color:var(--ink)}
 .tcard small{color:var(--mute);font-size:12.5px}
 .tcard i{font-style:normal;background:var(--pill);color:var(--mute);border-radius:999px;padding:0 10px;font-size:12px}
@@ -98,7 +101,10 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .rd.notoc{grid-template-columns:minmax(0,1fr)}
 .rd.notoc .toc{display:none}
 .toc{grid-column:2;grid-row:1;border-inline-start:1px solid var(--line);padding:12px;position:sticky;top:116px;max-height:calc(100vh - 116px);display:flex;flex-direction:column}
-.toc h3{margin:0 4px 8px;font-size:14px}
+.toc h3{margin:0 4px 4px;font-size:14px}
+.tdl{display:flex;gap:6px;align-items:center;margin:0 4px 8px;font-size:12.5px;color:var(--mute)}
+.tdl a,.dlr a{border:1px solid var(--line);border-radius:999px;padding:1px 12px;text-decoration:none;font-size:12.5px;background:var(--card)}
+.tdl a:hover,.dlr a:hover{border-color:var(--acc)}
 .tf{display:flex;align-items:center;gap:6px;background:var(--pill);border-radius:999px;padding:0 12px;margin-bottom:8px}
 .tf input{flex:1;border:0;background:transparent;min-height:38px;font-size:15px}
 .tf input:focus{outline:none}
@@ -138,12 +144,13 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
           <button class="ib" id="btoc" aria-label="فهرس الدروس" title="فهرس الدروس"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
           <button class="ib" id="bfs" aria-label="حجم الخط" title="حجم الخط"><svg class="i" viewBox="0 0 24 24"><path d="M4 18l5-12 5 12M5.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/></svg></button>
           <button class="ib" id="bcp" aria-label="نسخ الدرس كاملاً" title="نسخ الدرس كاملاً"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+          <a class="ib" id="bdl" aria-label="تنزيل ملف الدرس الأصلي" title="تنزيل ملف الدرس الأصلي"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></a>
           <button class="ib" id="blk" aria-label="نسخ رابط الدرس" title="نسخ رابط الدرس"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
         </div>
         <div class="g"><button class="ib" id="bpv" aria-label="الدرس السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span class="cnt" id="cnt"></span><button class="ib" id="bnx" aria-label="الدرس التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
       </div>
       <div class="rd" id="rd">
-        <aside class="toc"><h3 id="toch">دروس الموضوع</h3><div class="tf"><input id="lf" type="search" placeholder="تصفية بالرقم أو العنوان أو التاريخ" aria-label="تصفية الدروس"></div><div class="ll" id="ll"></div></aside>
+        <aside class="toc"><h3 id="toch">دروس الموضوع</h3><div class="tdl" id="tdl"></div><div class="tf"><input id="lf" type="search" placeholder="تصفية بالرقم أو العنوان أو التاريخ" aria-label="تصفية الدروس"></div><div class="ll" id="ll"></div></aside>
         <div class="ps" id="ps"><p class="hint">جاري التحميل…</p></div>
       </div>
     </section>
@@ -223,6 +230,8 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
       <p>تفريغات دروس السيد الأستاذ منير الخباز (دامت بركاته) المنشورة في قناة الدروس على تلغرام، مجموعةً حسب الموضوع، مع البحث في نصوصها كلها، ونسخ الدرس أو الفقرة، وحفظ الفقرات.</p>
       <h3>تنبيه</h3>
       <p>هذه النصوص تفريغٌ أُعدّ بجهدٍ شخصيٍّ مستقل لتيسير البحث والمراجعة، وليست صادرةً عن السيد الأستاذ (دامت بركاته) ولا عن أيّ جهةٍ رسمية. وهي عرضةٌ للخطأ والسهو، فالمرجع هو التسجيل الصوتي الأصلي، ولا يُنسب إلى السيد الأستاذ إلا ما ثبت بصوته.</p>
+      <h3>التنزيل</h3>
+      <p>لكل موضوع ملفان جاهزان للتنزيل، Word وPDF، فيهما دروسه كلها مرتبةً، كل درس في صفحة جديدة بعنوانه وتاريخه. تجدهما تحت بطاقة الموضوع، وفوق فهرس دروسه. ولكل درس زرّ في شريط الأدوات لتنزيل ملفه الأصلي كما نُشر في القناة.</p>
       <h3>الدروس المستخرجة آلياً</h3>
       <p>بعض الدروس القديمة منشورة في القناة بصيغة PDF فقط، فاستُخرج نصها بالقراءة الآلية، وقد تقع فيها أخطاء في بعض الحروف والأرقام والآيات المشكّلة. تظهر فوق كل درس منها ملاحظة بذلك.</p>
     </div></section>
@@ -331,17 +340,18 @@ function drawTabs(){
   if(S)h+=`<button data-t="search" aria-current="${view==='search'}">نتائج «${esc(S.q.length>18?S.q.slice(0,18)+'…':S.q)}»</button>`;
   $('tabs').innerHTML=h;
 }
+const tdl=t=>`<a href="dl/${t.slug}.docx" download="${esc(t.name)} - دروس السيد الأستاذ منير الخباز.docx">Word</a><a href="dl/${t.slug}.pdf" download="${esc(t.name)} - دروس السيد الأستاذ منير الخباز.pdf" target="_blank" rel="noopener">PDF</a>`;
 function drawTopics(){
   let h='',sec='';
   T.forEach((t,i)=>{if(t.section!==sec){if(sec)h+='</div>';sec=t.section;h+=`<div class="sec">${esc(sec)}</div><div class="tgrid">`}
     const ns=t.lessons.map(l=>l.n).filter(n=>n!=null);
-    h+=`<button class="tcard" data-i="${i}"><b>${esc(t.name)}</b><small>${AR(t.lessons.length)} درساً${ns.length?` · من ${AR(Math.min(...ns))} إلى ${AR(Math.max(...ns))}`:''}</small>${t.lessons.some(l=>l.o)?'<i>بعضها مستخرج آلياً</i>':''}</button>`});
+    h+=`<div class="tc"><button class="tcard" data-i="${i}"><b>${esc(t.name)}</b><small>${AR(t.lessons.length)} درساً${ns.length?` · من ${AR(Math.min(...ns))} إلى ${AR(Math.max(...ns))}`:''}</small>${t.lessons.some(l=>l.o)?'<i>بعضها مستخرج آلياً</i>':''}</button><div class="dlr">تنزيل الموضوع كاملاً: ${tdl(t)}</div></div>`});
   $('tlist').innerHTML=h+'</div>';
 }
 function drawToc(){
   const f=norm($('lf').value.trim());
   const rows=cur.lessons.filter(l=>!f||String(l.n)===f||norm(l.t).includes(f)||norm(l.d||'').includes(f));
-  $('toch').textContent='دروس: '+cur.name;
+  $('toch').textContent='دروس: '+cur.name;$('tdl').innerHTML='تنزيل الموضوع كاملاً: '+tdl(cur);
   $('ll').innerHTML=rows.map(l=>`<button class="lr" data-i="${l.i}" aria-current="${l===les}"><span>${l.n==null?esc(l.t||'—'):'الدرس '+AR(l.n)}${l.n!=null&&l.t?' · '+esc(l.t):''}${l.d?`<small>${esc(l.d)}</small>`:''}</span><i>${AR(l.c)}</i></button>`).join('')||'<p class="empty">لا توجد دروس مطابقة</p>';
   const a=$('ll').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest'});
 }
@@ -354,6 +364,7 @@ async function openLesson(t,i,pi,M){
   const L=les,k=t.lessons.indexOf(L),prev=t.lessons[k-1],next=t.lessons[k+1];
   $('cnt').textContent=AR(k+1)+' / '+AR(t.lessons.length);
   $('bpv').disabled=!prev;$('bnx').disabled=!next;
+  {const ext=L.o?'pdf':'docx',a=$('bdl');a.href='f/'+String(L.m).padStart(6,'0')+'.'+ext;a.setAttribute('download',`${t.name} - ${(head(L)||'درس').replace(/[\\/:*?"<>|]/g,'')}.${ext}`);a.title=a.ariaLabel=L.o?'تنزيل ملف الدرس الأصلي (PDF)':'تنزيل ملف الدرس الأصلي (Word)'}
   $('ps').innerHTML=`<div class="lh"><small>${esc(t.section)} · ${esc(t.name)}${L.d?' · '+esc(L.d):''}</small><h2>${esc(head(L))||esc(t.name)}</h2></div>
   ${L.o?'<p class="ocrn">هذا الدرس منشور في القناة بصيغة PDF فقط، فاستُخرج نصه آلياً. قد تقع فيه أخطاء في بعض الحروف والأرقام، فارجع إلى الملف الأصلي عند الشك.</p>':''}
   ${L.p.map((p,k)=>`<div class="pc" data-k="${k}"><div class="ph"><span>فقرة ${AR(k+1)}</span><span class="a"><button data-act="bm" class="${isSaved(t,L,k)?'on':''}" aria-label="حفظ الفقرة" title="حفظ الفقرة">${IC.bm}</button><button data-act="cp" aria-label="نسخ الفقرة" title="نسخ الفقرة">${IC.cp}</button><button data-act="lk" aria-label="نسخ رابط الفقرة" title="نسخ رابط الفقرة">${IC.lk}</button></span></div><p>${esc(p)}</p></div>`).join('')}
