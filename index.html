@@ -341,11 +341,23 @@ function drawTabs(){
   $('tabs').innerHTML=h;
 }
 const tdl=t=>`<a href="dl/${t.slug}.docx" download="${esc(t.name)} - دروس السيد الأستاذ منير الخباز.docx">Word</a><a href="dl/${t.slug}.pdf" download="${esc(t.name)} - دروس السيد الأستاذ منير الخباز.pdf" target="_blank" rel="noopener">PDF</a>`;
+function tstat(t){
+  const full=t.lessons.filter(l=>l.n!=null&&!l.kh),kh=t.lessons.filter(l=>l.kh).length,other=t.lessons.length-full.length-kh;
+  if(!full.length)return AR(t.lessons.length)+' '+(t.lessons.length>2?'ملفات':'ملف');
+  const cov=new Set();for(const l of full)for(let n=l.n;n<=(l.n2||l.n);n++)cov.add(n);
+  const lo=Math.min(...cov),hi=Math.max(...cov),miss=hi-lo+1-cov.size;
+  let s=`${AR(cov.size)} درساً (من ${AR(lo)} إلى ${AR(hi)})`;
+  if(kh)s+=` · و${AR(kh)} خلاصة`;
+  const cnt=(n,one,two,few,many)=>n==1?one:n==2?two:`${AR(n)} ${n<11?few:many}`;
+  if(other)s+=` · و${cnt(other,'ملف آخر','ملفان آخران','ملفات أخرى','ملفاً آخر')}`;
+  if(miss)s+=`<br>ينقص ${cnt(miss,'درس واحد','درسان','دروس','درساً')} غير منشور${miss>1?'ة':''} في القناة`;
+  return s;
+}
 function drawTopics(){
   let h='',sec='';
   T.forEach((t,i)=>{if(t.section!==sec){if(sec)h+='</div>';sec=t.section;h+=`<div class="sec">${esc(sec)}</div><div class="tgrid">`}
-    const ns=t.lessons.map(l=>l.n).filter(n=>n!=null);
-    h+=`<div class="tc"><button class="tcard" data-i="${i}"><b>${esc(t.name)}</b><small>${AR(t.lessons.length)} درساً${ns.length?` · من ${AR(Math.min(...ns))} إلى ${AR(Math.max(...ns))}`:''}</small>${t.lessons.some(l=>l.o)?'<i>بعضها مستخرج آلياً</i>':''}</button><div class="dlr">تنزيل الموضوع كاملاً: ${tdl(t)}</div></div>`});
+    const st=tstat(t);
+    h+=`<div class="tc"><button class="tcard" data-i="${i}"><b>${esc(t.name)}</b><small>${st}</small>${t.lessons.some(l=>l.o)?'<i>بعضها مستخرج آلياً</i>':''}</button><div class="dlr">تنزيل الموضوع كاملاً: ${tdl(t)}</div></div>`});
   $('tlist').innerHTML=h+'</div>';
 }
 function drawToc(){

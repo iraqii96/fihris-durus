@@ -79,6 +79,14 @@ def key(c):
 W={key(x['caption']) for x in R if x['type']=='word' and x['caption'].strip()}
 paired={'%06d'%x['id'] for x in R if x['type']=='pdf' and x['caption'].strip() and key(x['caption']) in W}
 P=parse_all(R)
+# تصحيح أخطاء الترقيم في القناة (رقم المنشور: الرقم الصحيح، أو None للحذف)
+FIX={'002270':None,   # نسخة أولى من الإجارة 105 نُشرت برقم 104، والنسخة الكاملة منشورة بعدها
+     '004686':396,    # الإجارة: نُشر برقم 395 مكرراً، والصحيح 396
+     '000788':11,     # الأوامر: نُشر برقم 10 مكرراً، والصحيح 11
+     '002991':270}    # الأوامر: نُشر برقم 260 مكرراً، والصحيح 270
+P=[p for p in P if not (p['id'] in FIX and FIX[p['id']] is None)]
+for p in P:
+    if p['id'] in FIX: p['n']=FIX[p['id']]
 L=[p for p in P if not(p['type']=='pdf' and p['id'] in paired) and p['id']!='000012']
 HEAD=('بسم الله','والصلاة والسلام','واللعن','اعوذ','أعوذ','وصل الله','وصلى الله','والحمد لله رب','الحمد لله رب')
 BID=re.compile(r'[\u200e\u200f\u2068\u2069\u202a-\u202e\ufeff]')
@@ -151,18 +159,25 @@ out={t:[] for t in ORDER}
 for p in sorted(L,key=lambda p:int(p['id'])):
     paras=word_text(p) if p['type']=='word' else ocr_text(p)
     if paras is None: nocr+=1;continue
-    out[p['topic']].append(dict(n=p['n'],t=p['t'],d=p['d'],m=int(p['id']),o=1 if p['type']=='pdf' else 0,p=paras))
+    rec=dict(n=p['n'],t=p['t'],d=p['d'],m=int(p['id']),o=1 if p['type']=='pdf' else 0,p=paras)
+    r2=re.match(r'^الدروس (\d+)–(\d+)',p['t'])
+    if r2: rec['n2']=int(r2.group(2))
+    if 'خلاصة' in p['t']: rec['k']=1
+    out[p['topic']].append(rec)
 # sort within topic: by n; None -> after previous message's n
 T=[]
 for name in ORDER:
     ls=out[name];prev=-1
     for x in ls:
+        x['kh']=x.pop('k',0)
         if x['n'] is None: x['k']=prev+0.5
         else: x['k']=x['n'];prev=x['n']
     ls.sort(key=lambda x:(x['k'],1 if 'خلاصة' in x['t'] else 0,x['m']))
     if name=='متفرقات':
         for i,x in enumerate(ls): x['n']=None
-    for i,x in enumerate(ls): x['i']=i+1; del x['k']
+    for i,x in enumerate(ls):
+        x['i']=i+1; del x['k']
+        if not x['kh']: del x['kh']
     sec={p['topic']:p['section'] for p in P}.get(name,'متفرقات')
     if ls: T.append(dict(name=name,slug=SLUG[name],section=sec,lessons=ls))
 os.makedirs(os.path.join(ROOT,'t'),exist_ok=True)
