@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>فهرس دروس السيد منير الخباز</title>
+<title>فهرس دروس السيد الأستاذ منير الخباز</title>
 <meta name="claude:search" content="فهرس مستقل لتفريغات دروس السيد منير الخباز مرتبة حسب الموضوع. يتصفح القارئ دروس كل موضوع، ويبحث في نصوصها كلها بحثاً يتجاوز الهمزات والتشكيل، وينسخ الدرس أو الفقرة. صفحة قراءة عربية هادئة بخط نسخي، تشبه المكتبات الرقمية للبحوث الحوزوية.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&family=Amiri:wght@400;700&display=swap">
@@ -27,13 +27,14 @@ a{color:var(--acc)}
 header{background:var(--card);color:var(--ink);padding:22px 16px 16px;border-bottom:1px solid var(--line)}
 header .w{max-width:1240px;margin:auto}
 header h1{font:600 clamp(26px,4.6vw,40px)/1.25 "Reem Kufi",sans-serif;margin:0;color:var(--acc)}
+header h1 small{font-size:.5em;font-weight:500;color:var(--mute)}
 header p{margin:6px 0 0;color:var(--mute);font-size:15px}
 .note{background:var(--bg);color:var(--mute);border-bottom:1px solid var(--line);padding:10px 16px;font-size:14.5px;line-height:1.7}
 .note .w{max-width:1240px;margin:auto}
 .note b{color:var(--acc)}
 </style>
 <header><div class="w">
-  <h1>فهرس دروس السيد منير الخباز</h1>
+  <h1>فهرس دروس السيد الأستاذ منير الخباز <small>(دامت بركاته)</small></h1>
   <p>تفريغات الدروس مرتبة حسب الموضوع، مع البحث في نصوصها والنسخ منها</p>
 </div></header>
 <div class="note"><div class="w"><b>تنبيه:</b> هذه النصوص تفريغٌ لدروس السيد الأستاذ منير الخباز (دامت بركاته)، أُعدّت بجهدٍ شخصيٍّ مستقل لتيسير البحث والمراجعة، وليست صادرةً عن مكتب السيد الأستاذ (دامت بركاته) ولا عن أيّ جهةٍ رسمية. وهي عرضةٌ للخطأ والسهو في التفريغ والتصحيح، فالمرجع هو التسجيل الصوتي الأصلي، ولا يُنسب إلى السيد الأستاذ إلا ما ثبت بصوته.</div></div>
@@ -260,7 +261,7 @@ async function openLesson(t,i,pi,M){
   <div class="tools"><button id="bp" ${prev?'':'disabled'}>‹ السابق</button><button id="bn" ${next?'':'disabled'}>التالي ›</button><button id="bc">نسخ الدرس</button>${S&&S.hits?'<button id="bb">رجوع للنتائج</button>':''}</div></div>
   ${L.o?'<p class="ocrn">هذا الدرس منشور في القناة بصيغة PDF فقط، فاستُخرج نصه آلياً. قد تقع فيه أخطاء في بعض الحروف والأرقام، فارجع إلى الملف الأصلي عند الشك.</p>':''}
   <div class="body">${L.p.map((p,k)=>`<p data-k="${k}">${esc(p)}<button class="cp" data-k="${k}" title="نسخ الفقرة">نسخ</button></p>`).join('')}</div>
-  <p class="src">المصدر: <a href="${CH}${L.m}" target="_blank" rel="noopener">منشور الدرس في قناة دروس السيد منير الخباز على تلغرام</a></p>`;
+  <p class="src">المصدر: <a href="${CH}${L.m}" target="_blank" rel="noopener">منشور الدرس في قناة دروس السيد الأستاذ منير الخباز على تلغرام</a></p>`;
   $('bp').onclick=()=>prev&&openLesson(t,prev.i);$('bn').onclick=()=>next&&openLesson(t,next.i);
   $('bc').onclick=()=>copy(`${t.name} — ${head(L)}${L.d?' — '+L.d:''}\n\n`+L.p.join('\n\n'));
   if($('bb'))$('bb').onclick=showResults;
@@ -324,7 +325,7 @@ function showResults(){
     h+=`<div class="tg"><span>${esc(t.name)}</span><small>${AR(tc)} تطابق في ${AR(gis.length)} درساً</small></div>`+gis.slice(0,lim).map((gi,j)=>lessonHTML(gi,S.openAll||(gis.length<=6)||j<2||groups[gi].hits.some(x=>x.f===S.last))).join('');
     if(gis.length>lim)h+=`<button class="more" data-more="${t.slug}">عرض ${AR(Math.min(LIM,gis.length-lim))} دروس أخرى (باقي ${AR(gis.length-lim)})</button>`}
   $('view').innerHTML=h+'</div>';
-  $('rc').onclick=()=>copy(`نتائج البحث عن «${S.q}» — فهرس دروس السيد منير الخباز\n\n`+groups.map(g=>`${g.t.name} — ${head(g.l)}${g.l.d?' — '+g.l.d:''} (${g.cnt})`).join('\n'));
+  $('rc').onclick=()=>copy(`نتائج البحث عن «${S.q}» — فهرس دروس السيد الأستاذ منير الخباز\n\n`+groups.map(g=>`${g.t.name} — ${head(g.l)}${g.l.d?' — '+g.l.d:''} (${g.cnt})`).join('\n'));
   $('rx').onclick=()=>{S.openAll=true;S.shown={};for(const t of T)S.shown[t.slug]=1e6;S.shown.r=1e6;showResults()};
   const last=$('view').querySelector('.res.last');if(last)last.scrollIntoView({block:'center'});else $('view').scrollIntoView({block:'start'});
 }
