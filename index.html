@@ -337,9 +337,12 @@ function show(v){
   if(v==='saved')drawSaved();
   if(v==='topics'||v==='search'||v==='saved'||v==='about'){setHash(v);scrollTo({top:0})}
 }
+let openTabs=store.get('tabs',[]);
+function rememberTab(t,L){const o=openTabs.find(o=>o.s===t.slug);if(o)o.m=L.m;else openTabs.push({s:t.slug,m:L.m});store.set('tabs',openTabs)}
 function drawTabs(){
   let h=`<button data-t="topics" aria-current="${view==='topics'}">قائمة المواضيع</button>`;
-  if(cur)h+=`<button data-t="read" aria-current="${view==='read'}">${esc(cur.name)} <span class="x" data-close="1" aria-label="إغلاق">✕</span></button>`;
+  for(const o of openTabs){const t=T.find(t=>t.slug===o.s);if(!t)continue;
+    h+=`<button data-t="read" data-s="${t.slug}" aria-current="${view==='read'&&cur===t}">${esc(t.name)} <span class="x" data-close="${t.slug}" role="button" aria-label="إغلاق ${esc(t.name)}">✕</span></button>`}
   if(S)h+=`<button data-t="search" aria-current="${view==='search'}">نتائج «${esc(S.q.length>18?S.q.slice(0,18)+'…':S.q)}»</button>`;
   $('tabs').innerHTML=h;
 }
@@ -372,7 +375,7 @@ function drawToc(){
 }
 const isSaved=(t,l,k)=>saved.some(s=>s.s===t.slug&&(s.m?s.m===l.m:s.i===l.i)&&s.k===k);
 async function openLesson(t,i,pi,M){
-  const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];
+  const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];rememberTab(t,les);
   if(changed)$('lf').value='';
   show('read');drawToc();
   if(!t.loaded){$('ps').innerHTML='<p class="hint">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('ps').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
@@ -476,9 +479,16 @@ $('tlist').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b)
 $('ll').addEventListener('click',e=>{const b=e.target.closest('.lr');if(b){openLesson(cur,+b.dataset.i);if(innerWidth<=900)$('rd').classList.remove('showtoc')}});
 $('lf').addEventListener('input',()=>cur&&drawToc());
 $('rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
-  if(v==='read'){if(cur)openLesson(cur,les.i);else{const t=T[0];openLesson(t,t.lessons[0].i)}}
+  if(v==='read'){if(cur)openLesson(cur,les.i);else if(openTabs.length)openSaved(openTabs[openTabs.length-1]);else{const t=T[0];openLesson(t,t.lessons[0].i)}}
   else if(v==='search'){if(S)showResults();else{show('search');$('q2').focus()}}else show(v)};
-$('tabs').onclick=e=>{if(e.target.closest('[data-close]')){cur=null;les=null;show('topics');return}const b=e.target.closest('[data-t]');if(!b)return;const v=b.dataset.t;if(v==='read')openLesson(cur,les.i);else if(v==='search')showResults();else show(v)};
+$('tabs').onclick=e=>{
+  const x=e.target.closest('[data-close]');
+  if(x){e.stopPropagation();const k=openTabs.findIndex(o=>o.s===x.dataset.close);openTabs.splice(k,1);store.set('tabs',openTabs);
+    if(cur&&cur.slug===x.dataset.close){cur=null;les=null;const nx=openTabs[Math.min(k,openTabs.length-1)];if(nx&&view==='read'){openSaved(nx);return}if(view==='read'){show('topics');return}}
+    drawTabs();return}
+  const b=e.target.closest('[data-t]');if(!b)return;const v=b.dataset.t;
+  if(v==='read'){const o=openTabs.find(o=>o.s===b.dataset.s);if(o)openSaved(o)}else if(v==='search')showResults();else show(v)};
+function openSaved(o){const t=T.find(t=>t.slug===o.s);if(!t)return;const l=t.lessons.find(l=>l.m===o.m)||t.lessons[0];openLesson(t,l.i)}
 $('btoc').onclick=()=>{const rd=$('rd');if(innerWidth<=900){rd.classList.toggle('showtoc')}else{rd.classList.toggle('notoc');store.set('notoc',rd.classList.contains('notoc'))}$('btoc').setAttribute('aria-pressed',innerWidth<=900?rd.classList.contains('showtoc'):!rd.classList.contains('notoc'))};
 if(store.get('notoc',false))$('rd').classList.add('notoc');
 $('bfs').onclick=()=>{fsi=(fsi+1)%FS.length;store.set('fsi',fsi);applyFs();toast('حجم الخط: '+AR(FS[fsi]))};
