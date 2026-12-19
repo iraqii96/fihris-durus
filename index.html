@@ -43,14 +43,42 @@ header p{margin:6px 0 0;opacity:.9;font-size:15px}
 .sbox input:focus{outline:none}
 .sbox select,.sbox button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;min-height:48px;font-size:16px}
 .sbox button.go{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.opts{display:flex;flex-direction:column;gap:8px;margin:10px 2px 0}
+.orow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.orow b{font-size:13.5px;color:var(--mute);flex:none;min-width:62px}
+.orow button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
+.orow button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.orow input{width:84px;min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px;text-align:center}
+.orow .sep{color:var(--mute);font-size:14px}
 .hint{color:var(--mute);font-size:14px;margin:8px 4px 0}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 2px 0}
+.hist b{font-size:13px;color:var(--mute)}
+.help{margin:8px 2px 0;font-size:14.5px;line-height:1.9;color:var(--mute)}
+.help summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:32px}
+.help b{color:var(--ink)}
+.hist button{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
 </style>
 <section class="search">
-  <form class="sbox" id="sform">
-    <input id="q" type="search" placeholder="ابحث في نصوص الدروس… مثلاً: قاعدة الإقدام" autocomplete="off" aria-label="البحث في الدروس">
+  <form class="sbox" id="sform" role="search">
+    <input id="q" type="search" placeholder="ابحث في نصوص الدروس… مثلاً: قاعدة الإقدام" autocomplete="off" aria-label="البحث في الدروس" enterkeyhint="search">
     <select id="scope" aria-label="نطاق البحث"><option value="all">كل المواضيع</option></select>
     <button class="go" type="submit">بحث</button>
   </form>
+  <div class="opts">
+    <div class="orow" id="om"><b>الطريقة</b><button type="button" data-v="phrase">جزء من كلمة</button><button type="button" data-v="word">كلمة كاملة</button><button type="button" data-v="exact">بالضبط</button><button type="button" data-v="all">كل الكلمات</button><button type="button" data-v="any">أي كلمة</button></div>
+    <div class="orow" id="os"><b>البحث في</b><button type="button" data-v="body">نصوص الدروس</button><button type="button" data-v="heads">عناوين الدروس</button><button type="button" data-v="strict">مطابقة التشكيل والهمزات</button></div>
+    <div class="orow" id="oo"><b>الترتيب</b><button type="button" data-v="seq">حسب تسلسل الدروس</button><button type="button" data-v="rank">الأكثر تطابقاً أولاً</button>
+      <span id="orng" hidden><span class="sep">من الدرس</span><input id="rf" type="number" inputmode="numeric" min="0" aria-label="من الدرس"><span class="sep">إلى</span><input id="rt" type="number" inputmode="numeric" min="0" aria-label="إلى الدرس"></span></div>
+  </div>
+  <div class="hist" id="hist"></div>
+  <details class="help"><summary>طرق البحث</summary><div>
+  • <b>جزء من كلمة</b>: يجد الكلمة ولو كانت ضمن كلمة أطول.<br>
+  • <b>كلمة كاملة</b>: يجد الكلمة مع سوابقها (و، ف، ب، ل، ك، ال)، فـ«ملكية» تجد «الملكية» و«والملكية» و«بالملكية».<br>
+  • <b>بالضبط</b>: يجد الكلمة كما كُتبت فقط.<br>
+  • <b>كل الكلمات</b>: الفقرات التي تجمع الكلمات كلها، ولو متفرقة.<br>
+  • <b>أي كلمة</b>: الفقرات التي فيها كلمة واحدة منها على الأقل.<br>
+  • ضع العبارة بين علامتي "" للبحث عنها متصلة بالترتيب نفسه.<br>
+  يتجاهل البحث التشكيل، ويوحّد الهمزات (أ إ آ ا، ؤ ئ ء) والتاء المربوطة والأرقام العربية والإنكليزية، ويفرّق بين «على» و«علي». فعّل «مطابقة التشكيل والهمزات» لتشترط الحركات والهمزات التي تكتبها. وعند اختيار موضوع واحد تظهر خانتا «من الدرس… إلى» لحصر البحث في مدى من الدروس.</div></details>
   <p class="hint" id="status">جاري تحميل الفهرس…</p>
 </section>
 
@@ -101,7 +129,25 @@ article h2{font:700 clamp(24px,3.4vw,32px)/1.35 "Amiri",serif;margin:4px 0 0}
 .src{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
 .results h3{font:700 18px/1.5 inherit;margin:0 0 4px}
-.res{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 4px;line-height:1.9}
+.fsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14.5px;margin:2px 0 14px}
+.fsum b{color:var(--acc)}
+.rtools{display:flex;gap:6px;flex-wrap:wrap}
+.rtools button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:40px;font-size:14.5px}
+.tg{font:700 20px/1.5 "Amiri",serif;color:var(--acc);margin:22px 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tg small{font:14px/1.5 "Noto Naskh Arabic",serif;color:var(--mute)}
+.results details{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden;background:var(--card)}
+.results summary{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;background:var(--bg);font-size:15.5px;list-style:none;min-height:44px}
+.results summary::-webkit-details-marker{display:none}
+.results summary .c{flex:none;background:var(--accbg);color:var(--acc);border-radius:999px;padding:0 10px;font-size:13.5px;font-weight:700}
+.results summary small{color:var(--mute);font-size:13px}
+.more{display:block;width:100%;border:1px dashed var(--line);background:none;border-radius:10px;min-height:44px;margin:6px 0 12px;font-size:15px;color:var(--acc)}
+.res{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;line-height:1.9}
+.res.last{background:var(--mark)}
+#fnav{position:fixed;z-index:20;bottom:16px;inset-inline-start:50%;transform:translateX(50%);display:flex;align-items:center;gap:2px;background:var(--acc);color:#fff;border-radius:16px;padding:4px 6px;box-shadow:0 8px 22px rgba(0,0,0,.3);max-width:96vw}
+#fnav[hidden]{display:none}
+#fnav button{color:#fff;background:none;border:0;min-width:44px;min-height:44px;font-size:14.5px;font-weight:700;padding:0 8px}
+#fnav .c{padding:0 6px;font-size:14px;white-space:nowrap}
+#fnav .q{max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;font-size:14px}
 .res:hover{background:var(--bg)}
 .res .meta{color:var(--acc);font-size:14px;font-weight:700}
 .res .snip{font-size:16.5px}
@@ -112,6 +158,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
   <article id="view"><p class="empty">جاري التحميل…</p></article>
 </main>
 <div class="toast" id="toast" role="status"></div>
+<div id="fnav" hidden><button id="fnx" aria-label="إغلاق التنقل بين النتائج">✕</button><button id="fnp">السابق</button><span class="c" id="fnc"></span><button id="fnn">التالي</button><button id="fnl">كل النتائج</button><span class="q" id="fnq"></span></div>
 
 <style>
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 16px 28px;text-align:center}
@@ -122,12 +169,13 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const HAR=/[\u064B-\u0652\u0670\u0640]/g;
-const norm=s=>s.replace(HAR,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي');
-const CLS={'ا':'[اأإآٱ]','ي':'[يىئ]','ه':'[هة]','و':'[وؤ]'};
-const reFor=w=>[...w].map(ch=>(CLS[ch]||ch.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'))+'[\\u064B-\\u0652\\u0670\\u0640]*').join('');
+const AR=n=>Number(n).toLocaleString('ar');
+const store={get(k,d){try{const v=localStorage.getItem('fd_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fd_'+k,JSON.stringify(v))}catch(e){}}};
+// same normalisation as the الحلو app: ignores diacritics, unifies hamza forms, ة/ه, digits; keeps على/علي apart
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/ی/g,'ي').replace(/ک/g,'ك').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
 const CH='https://t.me/DroosAlmoneer/';
-let T=[],cur=null,les=null,lastSearch=null;
+let T=[],cur=null,les=null,S=null,boot=true;
+const opt={mode:store.get('mode','phrase'),scope:new Set(store.get('scope',['body'])),order:store.get('order','seq')};
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)}
 async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('تم النسخ')}catch(e){toast('تعذّر النسخ، حدّد النص وانسخه يدوياً')}}
@@ -136,10 +184,57 @@ const head=l=>(l.n==null?'':'الدرس '+l.n)+(l.t?(l.n==null?'':' — ')+l.t:'
 
 async function load(t){
   if(t.loaded)return;
-  if(!t.p)t.p=fetch('t/'+t.slug+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach((p,i)=>{t.lessons[i].p=p;t.lessons[i].np=p.map(norm)});t.loaded=true}).catch(e=>{t.p=null;throw e});
+  if(!t.p)t.p=fetch('t/'+t.slug+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach((p,i)=>{t.lessons[i].p=p});t.loaded=true}).catch(e=>{t.p=null;throw e});
   return t.p;
 }
 
+/* ---------- matcher (ported from the الحلو app) ---------- */
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const DIA='\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640';
+const isDia=c=>/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/.test(c);
+const unDia=t=>t.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'');
+function strictRe(t){let out='',i=0;const ch=[...t];
+  while(i<ch.length){const c=ch[i++];if(isDia(c))continue;const req=[];while(i<ch.length&&isDia(ch[i]))req.push(ch[i++]);
+    out+=(c===' '?'\\s*':reEsc(c))+req.filter(x=>x!=='\u0640').map(x=>`(?=[${DIA}]*${reEsc(x)})`).join('')+`[${DIA}]*`}
+  return out}
+function mkMatcher(q,mode,strict){
+  const N=strict?(s=>s):norm;
+  let phrase=false;
+  if(/^".+"$/.test(q)){q=q.slice(1,-1);phrase=true}
+  let terms=(!phrase&&(mode==='all'||mode==='any'))?q.split(/\s+/):[q.replace(/\s+/g,' ')];
+  const multi=terms.length>1;
+  terms=[...new Set(terms.map(t=>t.trim()).filter(t=>unDia(N(t)).length>=(multi?1:2)))];
+  if(!terms.length)return null;
+  const W='[\\p{L}\\p{M}\\p{N}]',D=strict?`[${DIA}]*`:'';
+  const body=t=>strict?strictRe(t):reEsc(N(t).trim()).replace(/ +/g,'\\s*');
+  const res=terms.map(t=>{
+    if(mode==='exact')return new RegExp(`(?<!${W})${body(t)}(?!${W})`,'gu');
+    if(mode==='word'){
+      const nt=unDia(N(t)),P=`(?:[وف]${D})?(?:[بلك]${D})?`;
+      if(/^ال/.test(nt)&&nt.length>3){const core=strict?strictRe(t.replace(/^\s*ا[\u064B-\u065F]*ل[\u064B-\u065F]*/,'')):reEsc(N(t).trim().slice(2));return new RegExp(`(?<!${W})${P}(?:ا${D}ل${D}|ل${D})${core}(?!${W})`,'gu')}
+      return new RegExp(`(?<!${W})${P}(?:ا${D}ل${D}|ل${D})?${body(t)}(?!${W})`,'gu');
+    }
+    return new RegExp(body(t),'gu');
+  });
+  const all=mode==='all'&&!phrase;
+  return {N,strict,terms,
+    test:x=>all?res.every(r=>(r.lastIndex=0,r.test(x))):res.some(r=>(r.lastIndex=0,r.test(x))),
+    ranges:x=>{const out=[];for(const r of res){r.lastIndex=0;let m;while(m=r.exec(x)){out.push([m.index,m.index+m[0].length]);if(!m[0].length)r.lastIndex++}}return out.sort((a,b)=>a[0]-b[0])}};
+}
+function nmap(p,M){if(!M.strict){let s='';const map=[];for(let i=0;i<p.length;i++){const c=norm(p[i]);for(let j=0;j<c.length;j++){map.push(i);s+=c[j]}}map.push(p.length);return [s,map]}const map=[...Array(p.length).keys()];map.push(p.length);return [p,map]}
+function hiSnippet(p,M){
+  const [n,map]=nmap(p,M);const R=M.ranges(n).map(([a,b])=>[map[a],map[b-1]+1]);
+  if(!R.length)return esc(p.slice(0,220));
+  const a=Math.max(0,R[0][0]-110),z=Math.min(p.length,R[0][1]+200);
+  let h=a?'… ':'',k=a;for(const [x,y] of R){if(x<k||y>z)continue;h+=esc(p.slice(k,x))+'<mark>'+esc(p.slice(x,y))+'</mark>';k=y}
+  return h+esc(p.slice(k,z))+(z<p.length?' …':'');
+}
+function markAll(el,M){
+  if(!el||!M)return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentNode.closest('mark,button')?2:1});const nodes=[];let n;while(n=w.nextNode())nodes.push(n);
+  for(const t of nodes){const [s,map]=nmap(t.data,M);const R=M.ranges(s);for(let i=R.length-1;i>=0;i--){const a=map[R[i][0]],b=map[R[i][1]-1]+1;const r=document.createRange();r.setStart(t,a);r.setEnd(t,b);const m=document.createElement('mark');try{r.surroundContents(m)}catch(e){}}}
+}
+
+/* ---------- topics & lessons ---------- */
 function drawTopics(){
   let h='',sec='';
   T.forEach((t,i)=>{if(t.section!==sec){sec=t.section;h+=`<div class="sec">${esc(sec)}</div>`}
@@ -153,52 +248,109 @@ function drawLessons(){
   const a=$('lessons').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest'});
 }
 function openTopic(t){cur=t;drawTopics();drawLessons()}
-async function openLesson(t,i,pi,words){
+async function openLesson(t,i,pi,M){
   if(t!==cur)openTopic(t);
   les=t.lessons.find(l=>l.i===i)||t.lessons[0];
   drawLessons();
   if(!t.loaded){$('view').innerHTML='<p class="empty">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('view').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
   const L=les,k=t.lessons.indexOf(L),prev=t.lessons[k-1],next=t.lessons[k+1];
-  const hl=words&&words.length?new RegExp('('+words.map(reFor).join('|')+')','g'):null;
   $('view').innerHTML=`<div class="bar"><div><div class="crumb">${esc(t.section)} · ${esc(t.name)}${L.d?' · '+esc(L.d):''}</div><h2>${esc(head(L))||esc(t.name)}</h2></div>
-  <div class="tools"><button id="bp" ${prev?'':'disabled'}>‹ السابق</button><button id="bn" ${next?'':'disabled'}>التالي ›</button><button id="bc">نسخ الدرس</button>${lastSearch?'<button id="bb">رجوع للنتائج</button>':''}</div></div>
+  <div class="tools"><button id="bp" ${prev?'':'disabled'}>‹ السابق</button><button id="bn" ${next?'':'disabled'}>التالي ›</button><button id="bc">نسخ الدرس</button>${S&&S.hits?'<button id="bb">رجوع للنتائج</button>':''}</div></div>
   ${L.o?'<p class="ocrn">هذا الدرس منشور في القناة بصيغة PDF فقط، فاستُخرج نصه آلياً. قد تقع فيه أخطاء في بعض الحروف والأرقام، فارجع إلى الملف الأصلي عند الشك.</p>':''}
-  <div class="body">${L.p.map((p,k)=>`<p data-k="${k}">${hl?esc(p).replace(hl,'<mark>$1</mark>'):esc(p)}<button class="cp" data-k="${k}" title="نسخ الفقرة">نسخ</button></p>`).join('')}</div>
+  <div class="body">${L.p.map((p,k)=>`<p data-k="${k}">${esc(p)}<button class="cp" data-k="${k}" title="نسخ الفقرة">نسخ</button></p>`).join('')}</div>
   <p class="src">المصدر: <a href="${CH}${L.m}" target="_blank" rel="noopener">منشور الدرس في قناة دروس السيد منير الخباز على تلغرام</a></p>`;
   $('bp').onclick=()=>prev&&openLesson(t,prev.i);$('bn').onclick=()=>next&&openLesson(t,next.i);
   $('bc').onclick=()=>copy(`${t.name} — ${head(L)}${L.d?' — '+L.d:''}\n\n`+L.p.join('\n\n'));
-  if($('bb'))$('bb').onclick=()=>runSearch(lastSearch.q,lastSearch.scope);
+  if($('bb'))$('bb').onclick=showResults;
+  if(M)markAll($('view').querySelector('.body'),M);
   if(pi!=null){const el=$('view').querySelector(`p[data-k="${pi}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
-  else if(innerWidth<=820)$('view').scrollIntoView({block:'start'});else scrollTo({top:0});
+  else if(boot){}else if(innerWidth<=820)$('view').scrollIntoView({block:'start'});else scrollTo({top:0});
+  boot=false;
+  if(!M&&S)S.nav=false;syncNav();
   const h='#'+t.slug+'-'+L.i;if(location.hash!==h)history.replaceState(null,'',h);
 }
 
-async function runSearch(q,scope){
-  q=q.trim();if(!q)return;
-  const phrase=/^".*"$/.test(q);
-  const words=phrase?[norm(q.slice(1,-1).trim())]:norm(q).split(/\s+/).filter(Boolean);
-  const ts=scope==='all'?T:[T[+scope]];
-  const need=ts.filter(t=>!t.loaded);
-  if(need.length){let d=0;$('view').innerHTML='<p class="empty">جاري تحميل النصوص للبحث…</p>';
-    try{await Promise.all(need.map(t=>load(t).then(()=>{d++;$('status').textContent=`جاري تحميل النصوص للبحث… ${d} من ${need.length}`})))}catch(e){$('view').innerHTML='<p class="empty">تعذّر تحميل بعض النصوص، أعد المحاولة.</p>';return}}
-  const out=[];let total=0;
-  for(const t of ts)for(const l of t.lessons)l.np.forEach((np,k)=>{if(words.every(w=>np.includes(w))){total++;if(out.length<300)out.push([t,l,k])}});
-  lastSearch={q,scope};les=null;if(cur)drawLessons();
-  const hl=new RegExp('('+words.map(reFor).join('|')+')');
-  const snip=p=>{const m=p.match(hl);let s=0,e=p.length;if(m){s=Math.max(0,m.index-110);e=Math.min(p.length,m.index+m[0].length+170)}else e=Math.min(p.length,260);
-    const part=esc(p.slice(s,e)).replace(new RegExp(hl.source,'g'),'<mark>$1</mark>');return (s?'… ':'')+part+(e<p.length?' …':'')};
-  $('view').innerHTML=`<div class="results"><h3>نتائج البحث عن «${esc(q)}»</h3><p class="crumb">${total?`${total} فقرة${total>300?' — تُعرض أول 300':''}`:''}</p>
-  ${out.map(([t,l,k],i)=>`<button class="res" data-r="${i}"><div class="meta">${esc(t.name)} · ${esc(head(l))}</div><div class="snip">${snip(l.p[k])}</div></button>`).join('')||'<p class="empty">لا توجد نتائج. جرّب كلمة أقصر أو بلا «ال».</p>'}</div>`;
-  $('view').querySelectorAll('.res').forEach(b=>b.onclick=()=>{const [t,l,k]=out[+b.dataset.r];openLesson(t,l.i,k,words)});
-  $('status').textContent='البحث يتجاوز الهمزات والتشكيل والتاء المربوطة. ضع العبارة بين علامتي "" للبحث عنها متصلة.';
-  $('view').scrollIntoView({block:'start'});
+/* ---------- search ---------- */
+function drawOpts(){
+  for(const b of $('om').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===opt.mode);
+  for(const b of $('os').querySelectorAll('button'))b.setAttribute('aria-pressed',opt.scope.has(b.dataset.v));
+  for(const b of $('oo').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===opt.order);
+  $('orng').hidden=!/^t\d+$/.test($('scope').value);
 }
+function drawHist(){const h=store.get('hist',[]);$('hist').innerHTML=h.length?'<b>عمليات بحث سابقة</b>'+h.map(x=>`<button type="button" data-hq="${esc(x)}">${esc(x)}</button>`).join(''):''}
+function scopeTopics(){const v=$('scope').value;if(v==='all')return T;if(v.startsWith('s:'))return T.filter(t=>t.section===v.slice(2));return [T[+v.slice(1)]]}
 
-$('sform').addEventListener('submit',e=>{e.preventDefault();runSearch($('q').value,$('scope').value)});
+async function runSearch(){
+  const q=$('q').value.trim();if(!q)return;
+  const M=mkMatcher(q,opt.mode,opt.scope.has('strict'));
+  if(!M){toast('اكتب حرفين على الأقل');return}
+  {const h=store.get('hist',[]).filter(x=>x!==q);h.unshift(q);store.set('hist',h.slice(0,8));drawHist()}
+  const ts=scopeTopics(),need=opt.scope.has('body')?ts.filter(t=>!t.loaded):[];
+  if(need.length){let d=0;$('view').innerHTML='<p class="empty">جاري تحميل النصوص للبحث…</p>';
+    try{await Promise.all(need.map(t=>load(t).then(()=>{d++;$('status').textContent=`جاري تحميل النصوص للبحث… ${AR(d)} من ${AR(need.length)}`})))}catch(e){$('view').innerHTML='<p class="empty">تعذّر تحميل بعض النصوص، أعد المحاولة.</p>';return}}
+  const single=ts.length===1,rf=single&&$('rf').value!==''?+$('rf').value:null,rt=single&&$('rt').value!==''?+$('rt').value:null;
+  const groups=[];let total=0,paras=0;
+  for(const t of ts){
+    const NC=t._nc||(t._nc=[{},{}]),C=NC[M.strict?1:0];
+    for(const l of t.lessons){
+      if(rf!=null&&(l.n==null||l.n<rf))continue;if(rt!=null&&(l.n==null||l.n>rt))continue;
+      const hits=[];let cnt=0;
+      if(opt.scope.has('heads')){const s=head(l)+' '+(l.d||'');const x=M.strict?s:norm(s);if(M.test(x)){cnt+=M.ranges(x).length;hits.push({k:null,p:s,h:1})}}
+      if(opt.scope.has('body')&&l.p){const key=l.i,arr=C[key]||(C[key]=M.strict?l.p:l.p.map(norm));
+        arr.forEach((x,k)=>{if(M.test(x)){cnt+=M.ranges(x).length;hits.push({k,p:l.p[k]})}})}
+      if(hits.length){groups.push({t,l,hits,cnt});total+=cnt;paras+=hits.length}
+    }
+  }
+  if(opt.order==='rank')groups.sort((a,b)=>b.cnt-a.cnt);
+  const flat=[];groups.forEach((g,gi)=>g.hits.forEach((h,hi)=>{h.g=gi;h.f=flat.length;flat.push(h)}));
+  S={q,M,groups,flat,total,paras,last:-1,shown:{},nav:false,scroll:0};
+  showResults();
+  $('status').textContent='البحث يتجاوز التشكيل ويوحّد الهمزات والتاء المربوطة والأرقام. ضع العبارة بين علامتي "" للبحث عنها متصلة.';
+}
+function showResults(){
+  if(!S)return;les=null;if(cur)drawLessons();S.nav=false;syncNav();
+  const {groups,M}=S;
+  if(!groups.length){$('view').innerHTML=`<div class="results"><h3>نتائج البحث عن «${esc(S.q)}»</h3><p class="empty">لا توجد نتائج. جرّب «جزء من كلمة» أو «أي كلمة»، أو وسّع نطاق البحث.</p></div>`;$('view').scrollIntoView({block:'start'});return}
+  const nl=groups.length,nt=new Set(groups.map(g=>g.t)).size;
+  let h=`<div class="results"><h3>نتائج البحث عن «${esc(S.q)}»</h3><div class="fsum"><span><b>${AR(S.total)}</b> تطابق في <b>${AR(S.paras)}</b> فقرة، ضمن <b>${AR(nl)}</b> درساً${nt>1?` في <b>${AR(nt)}</b> مواضيع`:''}</span><span class="rtools"><button id="rc">نسخ قائمة النتائج</button><button id="rx">فتح الكل</button></span></div>`;
+  const byT=new Map();groups.forEach((g,gi)=>{if(!byT.has(g.t))byT.set(g.t,[]);byT.get(g.t).push(gi)});
+  const rank=opt.order==='rank';
+  const lessonHTML=(gi,open)=>{const g=groups[gi];return `<details ${open?'open':''} data-g="${gi}"><summary><span>${rank?esc(g.t.name)+' · ':''}${esc(head(g.l))}${g.l.d?` <small>${esc(g.l.d)}</small>`:''}</span><span class="c">${AR(g.cnt)}</span></summary>${g.hits.map(x=>`<button class="res${x.f===S.last?' last':''}" data-f="${x.f}"><div class="snip">${x.h?'<span class="crumb">في العنوان: </span>':''}${hiSnippet(x.p,M)}</div></button>`).join('')}</details>`};
+  const LIM=40;
+  if(rank){const lim=S.shown.r||LIM;h+=groups.slice(0,lim).map((g,gi)=>lessonHTML(gi,gi<5||S.openAll)).join('');if(groups.length>lim)h+=`<button class="more" data-more="r">عرض ${AR(Math.min(LIM,groups.length-lim))} دروس أخرى (باقي ${AR(groups.length-lim)})</button>`}
+  else for(const [t,gis] of byT){const tc=gis.reduce((a,gi)=>a+groups[gi].cnt,0),lim=S.shown[t.slug]||LIM;
+    h+=`<div class="tg"><span>${esc(t.name)}</span><small>${AR(tc)} تطابق في ${AR(gis.length)} درساً</small></div>`+gis.slice(0,lim).map((gi,j)=>lessonHTML(gi,S.openAll||(gis.length<=6)||j<2||groups[gi].hits.some(x=>x.f===S.last))).join('');
+    if(gis.length>lim)h+=`<button class="more" data-more="${t.slug}">عرض ${AR(Math.min(LIM,gis.length-lim))} دروس أخرى (باقي ${AR(gis.length-lim)})</button>`}
+  $('view').innerHTML=h+'</div>';
+  $('rc').onclick=()=>copy(`نتائج البحث عن «${S.q}» — فهرس دروس السيد منير الخباز\n\n`+groups.map(g=>`${g.t.name} — ${head(g.l)}${g.l.d?' — '+g.l.d:''} (${g.cnt})`).join('\n'));
+  $('rx').onclick=()=>{S.openAll=true;S.shown={};for(const t of T)S.shown[t.slug]=1e6;S.shown.r=1e6;showResults()};
+  const last=$('view').querySelector('.res.last');if(last)last.scrollIntoView({block:'center'});else $('view').scrollIntoView({block:'start'});
+}
+async function showHit(f){
+  const x=S.flat[f];if(!x)return;S.last=f;S.nav=true;const g=S.groups[x.g];
+  await openLesson(g.t,g.l.i,x.k,S.M);S.nav=true;syncNav();
+}
+function syncNav(){const on=!!(S&&S.nav&&S.flat.length);$('fnav').hidden=!on;if(on){$('fnc').textContent=AR(S.last+1)+' / '+AR(S.flat.length);$('fnq').textContent='«'+S.q+'»'}}
+
+/* ---------- events ---------- */
+$('sform').addEventListener('submit',e=>{e.preventDefault();runSearch()});
+$('om').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.mode=v;store.set('mode',v);drawOpts();if(S)runSearch()};
+$('os').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.scope.has(v)?opt.scope.delete(v):opt.scope.add(v);if(!opt.scope.has('body')&&!opt.scope.has('heads'))opt.scope.add('body');store.set('scope',[...opt.scope]);drawOpts();if(S)runSearch()};
+$('oo').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.order=v;store.set('order',v);drawOpts();if(S)showResults()};
+$('scope').onchange=()=>{drawOpts();if(S)runSearch()};
+$('hist').onclick=e=>{const b=e.target.closest('[data-hq]');if(b){$('q').value=b.dataset.hq;runSearch()}};
 $('topics').addEventListener('click',e=>{const b=e.target.closest('.topic');if(b){const t=T[+b.dataset.i];openTopic(t);openLesson(t,t.lessons[0].i)}});
 $('lessons').addEventListener('click',e=>{const b=e.target.closest('.les');if(b)openLesson(cur,+b.dataset.i)});
 $('lf').addEventListener('input',()=>cur&&drawLessons());
-$('view').addEventListener('click',e=>{const b=e.target.closest('.cp');if(b&&les&&les.p)copy(les.p[+b.dataset.k])});
+$('view').addEventListener('click',e=>{
+  const c=e.target.closest('.cp');if(c&&les&&les.p){copy(les.p[+c.dataset.k]);return}
+  const r=e.target.closest('.res');if(r){showHit(+r.dataset.f);return}
+  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;S.shown[k]=(S.shown[k]||40)+40;showResults()}
+});
+$('fnn').onclick=()=>S&&showHit((S.last+1)%S.flat.length);
+$('fnp').onclick=()=>S&&showHit((S.last-1+S.flat.length)%S.flat.length);
+$('fnl').onclick=showResults;
+$('fnx').onclick=()=>{if(S)S.nav=false;syncNav();for(const m of $('view').querySelectorAll('.body mark'))m.replaceWith(...m.childNodes)};
 
 function route(){
   const m=location.hash.match(/^#([a-z]+)-(\d+)$/);
@@ -208,11 +360,13 @@ function route(){
 addEventListener('hashchange',route);
 
 (async()=>{
+  drawOpts();drawHist();
   try{
     const d=await (await fetch('index.json')).json();T=d.topics;
-    $('scope').innerHTML='<option value="all">كل المواضيع</option>'+T.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join('');
+    const secs=[...new Set(T.map(t=>t.section))];
+    $('scope').innerHTML='<option value="all">كل المواضيع</option><optgroup label="الأقسام">'+secs.map(s=>`<option value="s:${esc(s)}">قسم ${esc(s)} كاملاً</option>`).join('')+'</optgroup><optgroup label="المواضيع">'+T.map((t,i)=>`<option value="t${i}">${esc(t.name)}</option>`).join('')+'</optgroup>';
     const nl=T.reduce((a,t)=>a+t.lessons.length,0),np=T.reduce((a,t)=>a+t.lessons.reduce((b,l)=>b+l.c,0),0);
-    $('status').textContent=`${T.length} موضوعاً · ${nl.toLocaleString('ar')} درساً · ${np.toLocaleString('ar')} فقرة. البحث يتجاوز الهمزات والتشكيل.`;
+    $('status').textContent=`${AR(T.length)} موضوعاً · ${AR(nl)} درساً · ${AR(np)} فقرة. البحث يتجاوز التشكيل ويوحّد الهمزات.`;
     route();
   }catch(e){$('status').textContent='تعذّر تحميل الفهرس.';$('view').innerHTML='<p class="empty">تعذّر تحميل الفهرس، أعد تحميل الصفحة.</p>'}
 })();
