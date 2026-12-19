@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>فهرس دروس السيد الأستاذ منير الخباز</title>
-<meta name="claude:search" content="فهرس مستقل لتفريغات دروس السيد منير الخباز مرتبة حسب الموضوع. يتصفح القارئ دروس كل موضوع، ويبحث في نصوصها كلها بحثاً يتجاوز الهمزات والتشكيل، وينسخ الدرس أو الفقرة. صفحة قراءة عربية هادئة بخط نسخي، تشبه المكتبات الرقمية للبحوث الحوزوية.">
+<meta name="claude:search" content="فهرس مستقل لتفريغات دروس السيد منير الخباز مرتبة حسب الموضوع. يتصفح القارئ دروس كل موضوع، ويبحث في نصوصها بحثاً متقدماً، وينسخ الفقرات ويحفظها. واجهة مكتبة رقمية بشريط تنقل جانبي وفقرات بشكل بطاقات، بألوان فيروزية هادئة ووضع ليلي.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Reem+Kufi:wght@500;600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;700&family=Amiri:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#11161c);--card:light-dark(#ffffff,#19212a);--ink:light-dark(#1d2433,#e6eaf0);--mute:light-dark(#677085,#9aa4b5);--line:light-dark(#e3e7ee,#2a3440);--acc:light-dark(#1e6b7a,#62bccb);--accbg:light-dark(#e3f1f3,#173840);--mark:light-dark(#fff0b8,#5b4a17);--txt:"mylotus","Lotus Linotype","Lotus","Amiri",serif}
+:root{color-scheme:light;--bg:#eef3f3;--sf:#f7fafa;--card:#fff;--ink:#16211f;--mute:#5d6b69;--line:#dbe5e4;--acc:#1f6f73;--accbg:#d3e8e7;--pill:#e2eded;--mark:#fbe6a6;--onacc:#fff;--txt:"mylotus","Lotus Linotype","Lotus","Amiri",serif;--fs:20px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1414;--sf:#111c1c;--card:#172323;--ink:#e3ecea;--mute:#93a4a2;--line:#233232;--acc:#6cc3c3;--accbg:#1c393a;--pill:#1f3030;--mark:#5b4a17;--onacc:#0b1414}
 @font-face{font-family:"mylotus";src:local("mylotus"),local("mylotus Regular");font-display:swap}
 @font-face{font-family:"mylotus";font-weight:700;src:local("mylotus Bold"),local("mylotus,Bold");font-display:swap}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Noto Sans Arabic",system-ui,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
-button{cursor:pointer}
+button{cursor:pointer;background:none;border:0}
 a{color:var(--acc)}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -24,149 +25,220 @@ a{color:var(--acc)}
 <body>
 
 <style>
-header{background:var(--card);color:var(--ink);padding:22px 16px 16px;border-bottom:1px solid var(--line)}
-header .w{max-width:1240px;margin:auto}
-header h1{font:600 clamp(26px,4.6vw,40px)/1.25 "Reem Kufi",sans-serif;margin:0;color:var(--acc)}
-header h1 small{font-size:.5em;font-weight:500;color:var(--mute)}
-header p{margin:6px 0 0;color:var(--mute);font-size:15px}
-.note{background:var(--bg);color:var(--mute);border-bottom:1px solid var(--line);padding:10px 16px;font-size:14.5px;line-height:1.7}
-.note .w{max-width:1240px;margin:auto}
+.top{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:12px;padding:10px 16px;background:var(--sf);border-bottom:1px solid var(--line)}
+.brand{flex:none;line-height:1.25;text-decoration:none;color:var(--acc)}
+.brand b{display:block;font:700 clamp(16px,2.2vw,21px)/1.3 "Amiri",serif}
+.brand small{color:var(--mute);font-size:11.5px}
+.qs{flex:1;display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:0 6px 0 14px;max-width:620px;margin-inline-start:auto}
+.qs input{flex:1;border:0;background:transparent;min-height:42px;font-size:16px;padding:0 4px}
+.qs input:focus{outline:none}
+.qs button,.ib{width:40px;height:40px;border-radius:999px;display:grid;place-items:center;color:var(--mute)}
+.qs button:hover,.ib:hover{background:var(--pill);color:var(--ink)}
+svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:720px){.top{position:static;flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{flex:1}.qs{order:3;flex:1 1 100%;max-width:none}}
+.note{background:var(--sf);border-bottom:1px solid var(--line);padding:7px 16px;font-size:12.5px;line-height:1.75;color:var(--mute)}
 .note b{color:var(--acc)}
 </style>
-<header><div class="w">
-  <h1>فهرس دروس السيد الأستاذ منير الخباز <small>(دامت بركاته)</small></h1>
-  <p>تفريغات الدروس مرتبة حسب الموضوع، مع البحث في نصوصها والنسخ منها</p>
-</div></header>
-<div class="note"><div class="w"><b>تنبيه:</b> هذه النصوص تفريغٌ لدروس السيد الأستاذ منير الخباز (دامت بركاته)، أُعدّت بجهدٍ شخصيٍّ مستقل لتيسير البحث والمراجعة، وليست صادرةً عن مكتب السيد الأستاذ (دامت بركاته) ولا عن أيّ جهةٍ رسمية. وهي عرضةٌ للخطأ والسهو في التفريغ والتصحيح، فالمرجع هو التسجيل الصوتي الأصلي، ولا يُنسب إلى السيد الأستاذ إلا ما ثبت بصوته.</div></div>
+<header class="top">
+  <a class="brand" href="#topics"><b>فهرس دروس السيد الأستاذ منير الخباز</b><small>(دامت بركاته) · تفريغات الدروس مرتبة حسب الموضوع</small></a>
+  <form class="qs" id="qf" role="search"><input id="q" type="search" placeholder="ابحث في نصوص الدروس…" autocomplete="off" enterkeyhint="search" aria-label="البحث في الدروس"><button type="submit" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></form>
+  <button class="ib" id="theme" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+</header>
+<div class="note"><b>تنبيه:</b> هذه النصوص تفريغٌ لدروس السيد الأستاذ منير الخباز (دامت بركاته)، أُعدّت بجهدٍ شخصيٍّ مستقل لتيسير البحث والمراجعة، وليست صادرةً عن مكتب السيد الأستاذ (دامت بركاته) ولا عن أيّ جهةٍ رسمية. وهي عرضةٌ للخطأ والسهو في التفريغ والتصحيح، فالمرجع هو التسجيل الصوتي الأصلي، ولا يُنسب إلى السيد الأستاذ إلا ما ثبت بصوته.</div>
 
 <style>
-.search{max-width:1240px;margin:20px auto 0;padding:0 16px}
-.sbox{display:flex;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}
-.sbox input{flex:1 1 260px;border:0;background:transparent;font-size:18px;padding:8px 10px;min-height:48px}
-.sbox input:focus{outline:none}
-.sbox select,.sbox button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 14px;min-height:48px;font-size:16px}
-.sbox button.go{background:var(--acc);color:light-dark(#fff,#0c2a30);border-color:var(--acc);font-weight:600}
-.opts{display:flex;flex-direction:column;gap:8px;margin:10px 2px 0}
-.orow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.orow b{font-size:13.5px;color:var(--mute);flex:none;min-width:62px}
-.orow button{min-height:38px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:15px}
-.orow button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:600}
-.orow input{width:84px;min-height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 8px;font-size:16px;text-align:center}
-.orow .sep{color:var(--mute);font-size:14px}
-.hint{color:var(--mute);font-size:14px;margin:8px 4px 0}
-.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 2px 0}
-.hist b{font-size:13px;color:var(--mute)}
-.help{margin:8px 2px 0;font-size:14.5px;line-height:1.9;color:var(--mute)}
-.help summary{cursor:pointer;color:var(--acc);font-weight:700;min-height:32px}
-.help b{color:var(--ink)}
-.hist button{min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:15px}
+.shell{display:grid;grid-template-columns:76px minmax(0,1fr);min-height:calc(100vh - 120px)}
+.rail{background:var(--sf);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;position:sticky;top:63px;height:calc(100vh - 63px)}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--mute);width:68px;padding:4px 0;min-height:56px}
+.rail button span{display:grid;place-items:center;width:52px;height:30px;border-radius:999px}
+.rail button[aria-current=true]{color:var(--ink);font-weight:500}
+.rail button[aria-current=true] span{background:var(--accbg);color:var(--acc)}
+@media(max-width:720px){.shell{grid-template-columns:minmax(0,1fr);padding-bottom:64px}.rail{position:fixed;top:auto;bottom:0;inset-inline:0;height:auto;flex-direction:row;justify-content:space-around;z-index:18;border-inline-end:0;border-top:1px solid var(--line);padding:4px 0}}
+.main{min-width:0}
+.tabs{display:flex;gap:4px;align-items:flex-end;padding:8px 14px 0;border-bottom:1px solid var(--line);background:var(--sf);overflow-x:auto}
+.tabs button{padding:8px 12px;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.tabs button[aria-current=true]{color:var(--acc);border-color:var(--acc);font-weight:500}
+.tabs .x{font-size:13px;opacity:.7}
+.view{padding:16px}
+.view[hidden]{display:none}
+.hint{color:var(--mute);font-size:13.5px;margin:0 0 12px}
 </style>
-<section class="search">
-  <form class="sbox" id="sform" role="search">
-    <input id="q" type="search" placeholder="ابحث في نصوص الدروس… مثلاً: قاعدة الإقدام" autocomplete="off" aria-label="البحث في الدروس" enterkeyhint="search">
-    <select id="scope" aria-label="نطاق البحث"><option value="all">كل المواضيع</option></select>
-    <button class="go" type="submit">بحث</button>
-  </form>
-  <div class="opts">
-    <div class="orow" id="om"><b>الطريقة</b><button type="button" data-v="phrase">جزء من كلمة</button><button type="button" data-v="word">كلمة كاملة</button><button type="button" data-v="exact">بالضبط</button><button type="button" data-v="all">كل الكلمات</button><button type="button" data-v="any">أي كلمة</button></div>
-    <div class="orow" id="os"><b>البحث في</b><button type="button" data-v="body">نصوص الدروس</button><button type="button" data-v="heads">عناوين الدروس</button><button type="button" data-v="strict">مطابقة التشكيل والهمزات</button></div>
-    <div class="orow" id="oo"><b>الترتيب</b><button type="button" data-v="seq">حسب تسلسل الدروس</button><button type="button" data-v="rank">الأكثر تطابقاً أولاً</button>
-      <span id="orng" hidden><span class="sep">من الدرس</span><input id="rf" type="number" inputmode="numeric" min="0" aria-label="من الدرس"><span class="sep">إلى</span><input id="rt" type="number" inputmode="numeric" min="0" aria-label="إلى الدرس"></span></div>
-  </div>
-  <div class="hist" id="hist"></div>
-  <details class="help"><summary>طرق البحث</summary><div>
-  • <b>جزء من كلمة</b>: يجد الكلمة ولو كانت ضمن كلمة أطول.<br>
-  • <b>كلمة كاملة</b>: يجد الكلمة مع سوابقها (و، ف، ب، ل، ك، ال)، فـ«ملكية» تجد «الملكية» و«والملكية» و«بالملكية».<br>
-  • <b>بالضبط</b>: يجد الكلمة كما كُتبت فقط.<br>
-  • <b>كل الكلمات</b>: الفقرات التي تجمع الكلمات كلها، ولو متفرقة.<br>
-  • <b>أي كلمة</b>: الفقرات التي فيها كلمة واحدة منها على الأقل.<br>
-  • ضع العبارة بين علامتي "" للبحث عنها متصلة بالترتيب نفسه.<br>
-  يتجاهل البحث التشكيل، ويوحّد الهمزات (أ إ آ ا، ؤ ئ ء) والتاء المربوطة والأرقام العربية والإنكليزية، ويفرّق بين «على» و«علي». فعّل «مطابقة التشكيل والهمزات» لتشترط الحركات والهمزات التي تكتبها. وعند اختيار موضوع واحد تظهر خانتا «من الدرس… إلى» لحصر البحث في مدى من الدروس.</div></details>
-  <p class="hint" id="status">جاري تحميل الفهرس…</p>
-</section>
+<div class="shell">
+  <nav class="rail" id="rail" aria-label="التنقل">
+    <button data-v="topics"><span><svg class="i" viewBox="0 0 24 24"><path d="M4 5h6v14H4zM14 5h6v14h-6zM7 9h0M17 9h0"/></svg></span>المواضيع</button>
+    <button data-v="read"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5V19"/></svg></span>القراءة</button>
+    <button data-v="search"><span><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span>بحث</button>
+    <button data-v="saved"><span><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span>المحفوظ</button>
+    <button data-v="about"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h0"/></svg></span>عن الفهرس</button>
+  </nav>
+  <main class="main">
+    <div class="tabs" id="tabs"></div>
 
 <style>
-main{max-width:1240px;margin:18px auto 40px;padding:0 16px;display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:18px;align-items:start}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
-aside,article{background:var(--card);border:1px solid var(--line);border-radius:14px}
-aside{padding:14px;position:sticky;top:12px;max-height:calc(100vh - 24px);display:flex;flex-direction:column}
-@media(max-width:820px){aside{position:static;max-height:none}}
-aside h2{font:700 15px/1.4 inherit;color:var(--mute);margin:4px 4px 8px}
-.topics{display:flex;flex-direction:column;gap:6px;margin-bottom:12px;overflow:auto;max-height:38vh;flex:none}
-@media(max-width:820px){.topics{max-height:none}}
-.sec{font-size:13px;color:var(--mute);font-weight:700;margin:6px 4px 0}
-.topic{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;min-height:44px}
-.topic[aria-current=true]{border-color:var(--acc);background:var(--accbg)}
-.topic small{color:var(--mute);font-size:13px;flex:none}
-.lfilter{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;min-height:44px;font-size:16px;margin-bottom:8px;width:100%}
-.lessons{overflow:auto;flex:1;margin:0 -6px;padding:0 6px}
-@media(max-width:820px){.lessons{max-height:340px}}
-.les{display:flex;gap:10px;width:100%;text-align:start;border:0;background:none;padding:8px 6px;border-radius:8px;line-height:1.5;font-size:15px;min-height:44px;align-items:center}
-.les:hover{background:var(--bg)}
-.les[aria-current=true]{background:var(--accbg)}
-.les .n{flex:none;min-width:38px;text-align:center;font-weight:700;color:var(--acc);font-variant-numeric:tabular-nums}
-.les .ld{display:block;color:var(--mute);font-size:12.5px}
+.sec{font-size:13px;color:var(--mute);font-weight:500;margin:6px 2px 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:22px}
+.tcard{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:88px}
+.tcard:hover{border-color:var(--acc)}
+.tcard b{font:700 19px/1.4 "Amiri",serif;color:var(--ink)}
+.tcard small{color:var(--mute);font-size:12.5px}
+.tcard i{font-style:normal;background:var(--pill);color:var(--mute);border-radius:999px;padding:0 10px;font-size:12px}
 </style>
-<main>
-  <aside>
-    <h2>المواضيع</h2>
-    <div class="topics" id="topics"></div>
-    <input class="lfilter" id="lf" type="search" placeholder="تصفية الدروس بالعنوان أو الرقم" aria-label="تصفية الدروس">
-    <div class="lessons" id="lessons"></div>
-  </aside>
+    <section class="view" id="vtopics" hidden>
+      <p class="hint" id="stats"></p>
+      <div id="tlist"></div>
+    </section>
 
 <style>
-article{padding:22px clamp(16px,4vw,40px) 30px}
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:10px}
-.crumb{color:var(--mute);font-size:14px}
-article h2{font:700 clamp(24px,3.4vw,32px)/1.4 var(--txt);margin:4px 0 0}
-.tools{display:flex;gap:6px;flex-wrap:wrap}
-.tools button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:44px;font-size:15px}
-.tools button:disabled{opacity:.4;cursor:default}
-.ocrn{background:var(--accbg);border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 14px}
-.body p{margin:0 0 14px;font-family:var(--txt);font-size:clamp(19px,2.1vw,21px);line-height:1.95;position:relative;border-radius:6px;transition:background .6s}
-.body p.flash{background:var(--mark)}
-.body p .cp{position:absolute;inset-inline-end:-34px;top:4px;opacity:0;border:0;background:none;color:var(--mute);font-size:13px;padding:4px;min-height:auto}
-.body p:hover .cp,.body p .cp:focus{opacity:1}
-@media(max-width:820px){.body p .cp{display:none}}
-.src{color:var(--mute);font-size:14px;border-top:1px solid var(--line);padding-top:12px;margin-top:20px}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--sf);position:sticky;top:63px;z-index:10}
+.tb .g{display:flex;gap:2px;align-items:center}
+.tb .ib[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
+.tb .cnt{font-size:13px;color:var(--mute);padding:0 6px;white-space:nowrap}
+.rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);align-items:start}
+.rd.notoc{grid-template-columns:minmax(0,1fr)}
+.rd.notoc .toc{display:none}
+.toc{grid-column:2;grid-row:1;border-inline-start:1px solid var(--line);padding:12px;position:sticky;top:116px;max-height:calc(100vh - 116px);display:flex;flex-direction:column}
+.toc h3{margin:0 4px 8px;font-size:14px}
+.tf{display:flex;align-items:center;gap:6px;background:var(--pill);border-radius:999px;padding:0 12px;margin-bottom:8px}
+.tf input{flex:1;border:0;background:transparent;min-height:38px;font-size:15px}
+.tf input:focus{outline:none}
+.ll{overflow:auto;flex:1}
+.lr{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:start;padding:8px 10px;border-bottom:1px solid var(--line);font-size:14px;min-height:44px}
+.lr:hover{background:var(--pill)}
+.lr[aria-current=true]{background:var(--accbg);border-radius:8px;border-color:transparent}
+.lr small{display:block;color:var(--mute);font-size:11.5px}
+.lr i{flex:none;font-style:normal;background:var(--pill);color:var(--mute);border-radius:999px;font-size:11.5px;padding:0 8px;min-width:28px;text-align:center}
+.lr[aria-current=true] i{background:var(--acc);color:var(--onacc)}
+.ps{grid-column:1;grid-row:1;padding:14px;display:flex;flex-direction:column;gap:10px}
+.lh{padding:4px 4px 6px}
+.lh small{color:var(--mute);font-size:13px}
+.lh h2{margin:2px 0 0;font:700 clamp(22px,3vw,28px)/1.4 "Amiri",serif;color:var(--acc)}
+.ocrn{background:var(--accbg);border-radius:12px;padding:8px 12px;font-size:13.5px;margin:0}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 14px 10px;transition:background .6s}
+.pc.flash{background:var(--mark)}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.ph .a{display:flex;gap:0}
+.ph .a button{width:34px;height:34px;border-radius:999px;display:grid;place-items:center;color:var(--mute)}
+.ph .a button:hover{background:var(--pill);color:var(--ink)}
+.ph .a button.on{color:var(--acc)}
+.ph .a button.on svg{fill:currentColor}
+.ph svg.i{width:18px;height:18px}
+.pc p{margin:2px 0 0;font-family:var(--txt);font-size:var(--fs);line-height:1.95}
 mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
-.results h3{font:700 18px/1.5 inherit;margin:0 0 4px}
-.fsum{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--mute);font-size:14.5px;margin:2px 0 14px}
-.fsum b{color:var(--acc)}
-.rtools{display:flex;gap:6px;flex-wrap:wrap}
-.rtools button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:0 12px;min-height:40px;font-size:14.5px}
-.tg{font:600 19px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--acc);margin:22px 0 8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
-.tg small{font:14px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--mute)}
-.results details{border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden;background:var(--card)}
-.results summary{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;background:var(--bg);font-size:15.5px;list-style:none;min-height:44px}
-.results summary::-webkit-details-marker{display:none}
-.results summary .c{flex:none;background:var(--accbg);color:var(--acc);border-radius:999px;padding:0 10px;font-size:13.5px;font-weight:700}
-.results summary small{color:var(--mute);font-size:13px}
-.more{display:block;width:100%;border:1px dashed var(--line);background:none;border-radius:10px;min-height:44px;margin:6px 0 12px;font-size:15px;color:var(--acc)}
-.res{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;line-height:1.9}
-.res.last{background:var(--mark)}
-#fnav{position:fixed;z-index:20;bottom:16px;inset-inline-start:50%;transform:translateX(50%);display:flex;align-items:center;gap:2px;background:var(--acc);color:light-dark(#fff,#0c2a30);border-radius:16px;padding:4px 6px;box-shadow:0 8px 22px rgba(0,0,0,.3);max-width:96vw}
-#fnav[hidden]{display:none}
-#fnav button{color:inherit;background:none;border:0;min-width:44px;min-height:44px;font-size:14.5px;font-weight:700;padding:0 8px}
-#fnav .c{padding:0 6px;font-size:14px;white-space:nowrap}
-#fnav .q{max-width:26vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;font-size:14px}
-.res:hover{background:var(--bg)}
-.res .meta{color:var(--acc);font-size:14px;font-weight:700}
-.res .snip{font-family:var(--txt);font-size:18.5px;line-height:1.85}
-.empty{color:var(--mute);padding:30px 0;text-align:center}
-.toast{position:fixed;bottom:20px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s}
-.toast.on{opacity:1}
+.pn{display:flex;justify-content:space-between;gap:8px;margin-top:6px}
+.pn button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 16px;min-height:42px;font-size:14px}
+.pn button:disabled{opacity:.4;cursor:default}
+.src{color:var(--mute);font-size:13px;margin:4px}
+@media(max-width:900px){.rd{grid-template-columns:minmax(0,1fr)}.toc{grid-column:1;grid-row:1;position:static;max-height:60vh;border-inline-start:0;border-bottom:1px solid var(--line)}.rd .ps{grid-row:2}.rd:not(.showtoc) .toc{display:none}.rd.notoc.showtoc .toc{display:flex}}
+@media(max-width:720px){.tb{top:0}}
 </style>
-  <article id="view"><p class="empty">جاري التحميل…</p></article>
-</main>
-<div class="toast" id="toast" role="status"></div>
-<div id="fnav" hidden><button id="fnx" aria-label="إغلاق التنقل بين النتائج">✕</button><button id="fnp">السابق</button><span class="c" id="fnc"></span><button id="fnn">التالي</button><button id="fnl">كل النتائج</button><span class="q" id="fnq"></span></div>
+    <section class="view" id="vread" hidden style="padding:0">
+      <div class="tb">
+        <div class="g">
+          <button class="ib" id="btoc" aria-label="فهرس الدروس" title="فهرس الدروس"><svg class="i" viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h9"/></svg></button>
+          <button class="ib" id="bfs" aria-label="حجم الخط" title="حجم الخط"><svg class="i" viewBox="0 0 24 24"><path d="M4 18l5-12 5 12M5.8 14h6.4M15 18l3-7 3 7M15.9 16h4.2"/></svg></button>
+          <button class="ib" id="bcp" aria-label="نسخ الدرس كاملاً" title="نسخ الدرس كاملاً"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button>
+          <button class="ib" id="blk" aria-label="نسخ رابط الدرس" title="نسخ رابط الدرس"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
+        </div>
+        <div class="g"><button class="ib" id="bpv" aria-label="الدرس السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span class="cnt" id="cnt"></span><button class="ib" id="bnx" aria-label="الدرس التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+      </div>
+      <div class="rd" id="rd">
+        <aside class="toc"><h3 id="toch">دروس الموضوع</h3><div class="tf"><input id="lf" type="search" placeholder="تصفية بالرقم أو العنوان أو التاريخ" aria-label="تصفية الدروس"></div><div class="ll" id="ll"></div></aside>
+        <div class="ps" id="ps"><p class="hint">جاري التحميل…</p></div>
+      </div>
+    </section>
 
 <style>
-footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:18px 16px 28px;text-align:center}
+.sp{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:14px}
+.sr{display:flex;gap:8px;flex-wrap:wrap}
+.sr input{flex:1 1 240px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 16px;min-height:46px;font-size:17px}
+.sr select{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:0 14px;min-height:46px;font-size:15px}
+.sr .go{background:var(--acc);color:var(--onacc);border-radius:999px;padding:0 22px;min-height:46px;font-weight:500}
+.opts{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.orow{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.orow b{font-size:12.5px;color:var(--mute);flex:none;min-width:58px;font-weight:500}
+.orow button{min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.orow button[aria-pressed=true]{background:var(--accbg);border-color:var(--acc);color:var(--acc);font-weight:500}
+.orow input{width:80px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--bg);padding:0 8px;font-size:15px;text-align:center}
+.orow .sep{color:var(--mute);font-size:13px}
+.hist{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.hist b{font-size:12.5px;color:var(--mute);font-weight:500}
+.hist button{min-height:32px;padding:0 12px;border:1px solid var(--line);border-radius:999px;font-size:14px}
+.help{margin-top:10px;font-size:13.5px;line-height:1.9;color:var(--mute)}
+.help summary{cursor:pointer;color:var(--acc);font-weight:500}
+.help b{color:var(--ink);font-weight:500}
+.fsum{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin:0 2px 12px}
+.fsum b{color:var(--acc)}
+.rt{display:flex;gap:6px}
+.rt button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:0 14px;min-height:38px;font-size:13.5px}
+.tg{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:18px 4px 8px;font-weight:700;color:var(--acc)}
+.tg small{font-weight:400;color:var(--mute);font-size:13px}
+#res details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:0 0 8px;overflow:hidden}
+#res summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;list-style:none;min-height:46px;font-size:14.5px}
+#res summary::-webkit-details-marker{display:none}
+#res summary small{color:var(--mute);font-size:12px}
+#res summary i{flex:none;font-style:normal;background:var(--accbg);color:var(--acc);border-radius:999px;padding:0 10px;font-size:12.5px;font-weight:500}
+.res{display:block;width:100%;text-align:start;border-top:1px solid var(--line);padding:10px 14px;font-family:var(--txt);font-size:calc(var(--fs) - 2px);line-height:1.85}
+.res:hover{background:var(--pill)}
+.res.last{background:var(--mark)}
+.res em{font-style:normal;font:12px "Noto Sans Arabic",sans-serif;color:var(--mute)}
+.more{display:block;width:100%;border:1px dashed var(--line);border-radius:14px;min-height:44px;margin:4px 0 12px;color:var(--acc)}
+.empty{color:var(--mute);text-align:center;padding:30px 0}
 </style>
-<footer>عملٌ مستقل غير رسمي · المرجع عند الاختلاف هو التسجيل الصوتي الأصلي</footer>
+    <section class="view" id="vsearch" hidden>
+      <form class="sp" id="sform" role="search">
+        <div class="sr"><input id="q2" type="search" placeholder="ابحث في نصوص الدروس… مثلاً: قاعدة الإقدام" autocomplete="off" enterkeyhint="search" aria-label="البحث"><select id="scope" aria-label="نطاق البحث"><option value="all">كل المواضيع</option></select><button class="go">بحث</button></div>
+        <div class="opts">
+          <div class="orow" id="om"><b>الطريقة</b><button type="button" data-v="phrase">جزء من كلمة</button><button type="button" data-v="word">كلمة كاملة</button><button type="button" data-v="exact">بالضبط</button><button type="button" data-v="all">كل الكلمات</button><button type="button" data-v="any">أي كلمة</button></div>
+          <div class="orow" id="os"><b>البحث في</b><button type="button" data-v="body">نصوص الدروس</button><button type="button" data-v="heads">عناوين الدروس</button><button type="button" data-v="strict">مطابقة التشكيل والهمزات</button></div>
+          <div class="orow" id="oo"><b>الترتيب</b><button type="button" data-v="seq">حسب تسلسل الدروس</button><button type="button" data-v="rank">الأكثر تطابقاً أولاً</button>
+            <span id="orng" hidden><span class="sep">من الدرس</span> <input id="rf" type="number" inputmode="numeric" min="0" aria-label="من الدرس"> <span class="sep">إلى</span> <input id="rt" type="number" inputmode="numeric" min="0" aria-label="إلى الدرس"></span></div>
+        </div>
+        <div class="hist" id="hist"></div>
+        <details class="help"><summary>طرق البحث</summary><div>
+        • <b>جزء من كلمة</b>: يجد الكلمة ولو كانت ضمن كلمة أطول.<br>
+        • <b>كلمة كاملة</b>: يجد الكلمة مع سوابقها (و، ف، ب، ل، ك، ال)، فـ«ملكية» تجد «الملكية» و«والملكية» و«بالملكية».<br>
+        • <b>بالضبط</b>: يجد الكلمة كما كُتبت فقط.<br>
+        • <b>كل الكلمات</b>: الفقرات التي تجمع الكلمات كلها، ولو متفرقة.<br>
+        • <b>أي كلمة</b>: الفقرات التي فيها كلمة واحدة منها على الأقل.<br>
+        • ضع العبارة بين علامتي "" للبحث عنها متصلة بالترتيب نفسه.<br>
+        يتجاهل البحث التشكيل، ويوحّد الهمزات (أ إ آ ا، ؤ ئ ء) والتاء المربوطة والأرقام العربية والإنكليزية، ويفرّق بين «على» و«علي». فعّل «مطابقة التشكيل والهمزات» لتشترط الحركات والهمزات التي تكتبها. وعند اختيار موضوع واحد تظهر خانتا «من الدرس… إلى» لحصر البحث في مدى من الدروس.</div></details>
+      </form>
+      <div id="res"></div>
+    </section>
+
+    <section class="view" id="vsaved" hidden><p class="hint">الفقرات المحفوظة تبقى في هذا المتصفح على هذا الجهاز فقط.</p><div id="slist"></div></section>
+
+<style>
+.ab{max-width:760px;font-size:15.5px;line-height:1.95}
+.ab h3{font:700 20px/1.5 "Amiri",serif;color:var(--acc);margin:18px 0 4px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 0}
+.kp div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kp b{display:block;font-size:24px;color:var(--acc)}
+.kp small{color:var(--mute)}
+</style>
+    <section class="view" id="vabout" hidden><div class="ab">
+      <div class="kp" id="kp"></div>
+      <h3>ما هذا الفهرس؟</h3>
+      <p>تفريغات دروس السيد الأستاذ منير الخباز (دامت بركاته) المنشورة في قناة الدروس على تلغرام، مجموعةً حسب الموضوع، مع البحث في نصوصها كلها، ونسخ الدرس أو الفقرة، وحفظ الفقرات.</p>
+      <h3>تنبيه</h3>
+      <p>هذه النصوص تفريغٌ أُعدّ بجهدٍ شخصيٍّ مستقل لتيسير البحث والمراجعة، وليست صادرةً عن مكتب السيد الأستاذ (دامت بركاته) ولا عن أيّ جهةٍ رسمية. وهي عرضةٌ للخطأ والسهو، فالمرجع هو التسجيل الصوتي الأصلي، ولا يُنسب إلى السيد الأستاذ إلا ما ثبت بصوته.</p>
+      <h3>الدروس المستخرجة آلياً</h3>
+      <p>بعض الدروس القديمة منشورة في القناة بصيغة PDF فقط، فاستُخرج نصها بالقراءة الآلية، وقد تقع فيها أخطاء في بعض الحروف والأرقام والآيات المشكّلة. تظهر فوق كل درس منها ملاحظة بذلك.</p>
+    </div></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<style>
+.toast{position:fixed;bottom:84px;inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.toast.on{opacity:1}
+#fnav{position:fixed;z-index:25;bottom:20px;inset-inline-start:50%;transform:translateX(50%);display:flex;align-items:center;gap:2px;background:var(--acc);color:var(--onacc);border-radius:999px;padding:4px 8px;box-shadow:0 8px 22px rgba(0,0,0,.25);max-width:96vw}
+#fnav[hidden]{display:none}
+#fnav button{color:inherit;min-width:44px;min-height:42px;font-size:14px;font-weight:500;padding:0 8px}
+#fnav .c{padding:0 6px;font-size:13.5px;white-space:nowrap}
+#fnav .q{max-width:24vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;opacity:.85;font-size:13.5px}
+@media(max-width:720px){#fnav{bottom:74px}.toast{bottom:140px}}
+</style>
+<div id="fnav" hidden><button id="fnx" aria-label="إغلاق التنقل بين النتائج">✕</button><button id="fnp">السابق</button><span class="c" id="fnc"></span><button id="fnn">التالي</button><button id="fnl">كل النتائج</button><span class="q" id="fnq"></span></div>
 
 <script>
 {
@@ -174,17 +246,22 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const AR=n=>Number(n).toLocaleString('ar');
 const store={get(k,d){try{const v=localStorage.getItem('fd_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('fd_'+k,JSON.stringify(v))}catch(e){}}};
-// same normalisation as the الحلو app: ignores diacritics, unifies hamza forms, ة/ه, digits; keeps على/علي apart
 const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/[ؤئ]/g,'ء').replace(/ة/g,'ه').replace(/ی/g,'ي').replace(/ک/g,'ك').replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-1632)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-1776));
 const CH='https://t.me/DroosAlmoneer/';
-let T=[],cur=null,les=null,S=null,boot=true;
+const IC={bm:'<svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg>',cp:'<svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg>',lk:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg>',x:'<svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'};
+let T=[],cur=null,les=null,S=null,view='topics';
 const opt={mode:store.get('mode','phrase'),scope:new Set(store.get('scope',['body'])),order:store.get('order','seq')};
+let saved=store.get('saved',[]);
+const FS=[17,18,20,22,24,27];let fsi=store.get('fsi',2);
+function applyFs(){document.documentElement.style.setProperty('--fs',FS[fsi]+'px')}
+function applyTheme(t){if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;const d=t==='dark';$('theme').title=$('theme').ariaLabel=d?'الوضع الفاتح':'الوضع الليلي'}
+{let t=store.get('theme',null);if(!t){try{t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':null}catch(e){}}applyTheme(t)}
+applyFs();
 
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)}
-async function copy(txt){try{await navigator.clipboard.writeText(txt);toast('تم النسخ')}catch(e){toast('تعذّر النسخ، حدّد النص وانسخه يدوياً')}}
-const num=l=>l.n==null?'':l.n;
+async function copy(txt,msg){try{await navigator.clipboard.writeText(txt);toast(msg||'تم النسخ')}catch(e){toast('تعذّر النسخ، حدّد النص وانسخه يدوياً')}}
 const head=l=>(l.n==null?'':'الدرس '+l.n)+(l.t?(l.n==null?'':' — ')+l.t:'');
-
+const pageUrl=h=>location.href.split('#')[0]+'#'+h;
 async function load(t){
   if(t.loaded)return;
   if(!t.p)t.p=fetch('t/'+t.slug+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach((p,i)=>{t.lessons[i].p=p});t.loaded=true}).catch(e=>{t.p=null;throw e});
@@ -237,42 +314,71 @@ function markAll(el,M){
   for(const t of nodes){const [s,map]=nmap(t.data,M);const R=M.ranges(s);for(let i=R.length-1;i>=0;i--){const a=map[R[i][0]],b=map[R[i][1]-1]+1;const r=document.createRange();r.setStart(t,a);r.setEnd(t,b);const m=document.createElement('mark');try{r.surroundContents(m)}catch(e){}}}
 }
 
-/* ---------- topics & lessons ---------- */
+
+/* ---------- views ---------- */
+function setHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}
+function show(v){
+  view=v;for(const s of ['topics','read','search','saved','about'])$('v'+s).hidden=s!==v;
+  for(const b of $('rail').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.v===v);
+  drawTabs();if(v!=='read'&&S)S.nav=false;syncNav();
+  if(v==='saved')drawSaved();
+  if(v==='topics'||v==='search'||v==='saved'||v==='about'){setHash(v);scrollTo({top:0})}
+}
+function drawTabs(){
+  let h=`<button data-t="topics" aria-current="${view==='topics'}">قائمة المواضيع</button>`;
+  if(cur)h+=`<button data-t="read" aria-current="${view==='read'}">${esc(cur.name)} <span class="x" data-close="1" aria-label="إغلاق">✕</span></button>`;
+  if(S)h+=`<button data-t="search" aria-current="${view==='search'}">نتائج «${esc(S.q.length>18?S.q.slice(0,18)+'…':S.q)}»</button>`;
+  $('tabs').innerHTML=h;
+}
 function drawTopics(){
   let h='',sec='';
-  T.forEach((t,i)=>{if(t.section!==sec){sec=t.section;h+=`<div class="sec">${esc(sec)}</div>`}
-    h+=`<button class="topic" data-i="${i}" aria-current="${t===cur}"><span>${esc(t.name)}</span><small>${t.lessons.length} درساً</small></button>`});
-  $('topics').innerHTML=h;
+  T.forEach((t,i)=>{if(t.section!==sec){if(sec)h+='</div>';sec=t.section;h+=`<div class="sec">${esc(sec)}</div><div class="tgrid">`}
+    const ns=t.lessons.map(l=>l.n).filter(n=>n!=null);
+    h+=`<button class="tcard" data-i="${i}"><b>${esc(t.name)}</b><small>${AR(t.lessons.length)} درساً${ns.length?` · من ${AR(Math.min(...ns))} إلى ${AR(Math.max(...ns))}`:''}</small>${t.lessons.some(l=>l.o)?'<i>بعضها مستخرج آلياً</i>':''}</button>`});
+  $('tlist').innerHTML=h+'</div>';
 }
-function drawLessons(){
+function drawToc(){
   const f=norm($('lf').value.trim());
   const rows=cur.lessons.filter(l=>!f||String(l.n)===f||norm(l.t).includes(f)||norm(l.d||'').includes(f));
-  $('lessons').innerHTML=rows.map(l=>`<button class="les" data-i="${l.i}" aria-current="${l===les}"><span class="n">${num(l)||'•'}</span><span>${esc(l.t||'')}${l.d?`<span class="ld">${esc(l.d)}</span>`:''}</span></button>`).join('')||'<p class="empty">لا توجد دروس مطابقة</p>';
-  const a=$('lessons').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest'});
+  $('toch').textContent='دروس: '+cur.name;
+  $('ll').innerHTML=rows.map(l=>`<button class="lr" data-i="${l.i}" aria-current="${l===les}"><span>${l.n==null?esc(l.t||'—'):'الدرس '+AR(l.n)}${l.n!=null&&l.t?' · '+esc(l.t):''}${l.d?`<small>${esc(l.d)}</small>`:''}</span><i>${AR(l.c)}</i></button>`).join('')||'<p class="empty">لا توجد دروس مطابقة</p>';
+  const a=$('ll').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest'});
 }
-function openTopic(t){cur=t;drawTopics();drawLessons()}
+const isSaved=(t,l,k)=>saved.some(s=>s.s===t.slug&&s.i===l.i&&s.k===k);
 async function openLesson(t,i,pi,M){
-  if(t!==cur)openTopic(t);
-  les=t.lessons.find(l=>l.i===i)||t.lessons[0];
-  drawLessons();
-  if(!t.loaded){$('view').innerHTML='<p class="empty">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('view').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
+  const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];
+  if(changed)$('lf').value='';
+  show('read');drawToc();
+  if(!t.loaded){$('ps').innerHTML='<p class="hint">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('ps').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
   const L=les,k=t.lessons.indexOf(L),prev=t.lessons[k-1],next=t.lessons[k+1];
-  $('view').innerHTML=`<div class="bar"><div><div class="crumb">${esc(t.section)} · ${esc(t.name)}${L.d?' · '+esc(L.d):''}</div><h2>${esc(head(L))||esc(t.name)}</h2></div>
-  <div class="tools"><button id="bp" ${prev?'':'disabled'}>‹ السابق</button><button id="bn" ${next?'':'disabled'}>التالي ›</button><button id="bc">نسخ الدرس</button>${S&&S.hits?'<button id="bb">رجوع للنتائج</button>':''}</div></div>
+  $('cnt').textContent=AR(k+1)+' / '+AR(t.lessons.length);
+  $('bpv').disabled=!prev;$('bnx').disabled=!next;
+  $('ps').innerHTML=`<div class="lh"><small>${esc(t.section)} · ${esc(t.name)}${L.d?' · '+esc(L.d):''}</small><h2>${esc(head(L))||esc(t.name)}</h2></div>
   ${L.o?'<p class="ocrn">هذا الدرس منشور في القناة بصيغة PDF فقط، فاستُخرج نصه آلياً. قد تقع فيه أخطاء في بعض الحروف والأرقام، فارجع إلى الملف الأصلي عند الشك.</p>':''}
-  <div class="body">${L.p.map((p,k)=>`<p data-k="${k}">${esc(p)}<button class="cp" data-k="${k}" title="نسخ الفقرة">نسخ</button></p>`).join('')}</div>
+  ${L.p.map((p,k)=>`<div class="pc" data-k="${k}"><div class="ph"><span>فقرة ${AR(k+1)}</span><span class="a"><button data-act="bm" class="${isSaved(t,L,k)?'on':''}" aria-label="حفظ الفقرة" title="حفظ الفقرة">${IC.bm}</button><button data-act="cp" aria-label="نسخ الفقرة" title="نسخ الفقرة">${IC.cp}</button><button data-act="lk" aria-label="نسخ رابط الفقرة" title="نسخ رابط الفقرة">${IC.lk}</button></span></div><p>${esc(p)}</p></div>`).join('')}
+  <div class="pn"><button id="pp" ${prev?'':'disabled'}>‹ الدرس السابق</button><button id="pnx" ${next?'':'disabled'}>الدرس التالي ›</button></div>
   <p class="src">المصدر: <a href="${CH}${L.m}" target="_blank" rel="noopener">منشور الدرس في قناة دروس السيد الأستاذ منير الخباز على تلغرام</a></p>`;
-  $('bp').onclick=()=>prev&&openLesson(t,prev.i);$('bn').onclick=()=>next&&openLesson(t,next.i);
-  $('bc').onclick=()=>copy(`${t.name} — ${head(L)}${L.d?' — '+L.d:''}\n\n`+L.p.join('\n\n'));
-  if($('bb'))$('bb').onclick=showResults;
-  if(M)markAll($('view').querySelector('.body'),M);
-  if(pi!=null){const el=$('view').querySelector(`p[data-k="${pi}"]`);if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
-  else if(boot){}else if(innerWidth<=820)$('view').scrollIntoView({block:'start'});else scrollTo({top:0});
-  boot=false;
+  $('pp').onclick=()=>prev&&openLesson(t,prev.i);$('pnx').onclick=()=>next&&openLesson(t,next.i);
+  if(M)for(const p of $('ps').querySelectorAll('.pc p'))markAll(p,M);
+  const el=pi!=null&&$('ps').querySelector(`.pc[data-k="${pi}"]`);
+  if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}else scrollTo({top:0});
   if(!M&&S)S.nav=false;syncNav();
-  const h='#'+t.slug+'-'+L.i;if(location.hash!==h)history.replaceState(null,'',h);
+  setHash(t.slug+'-'+L.i+(pi!=null&&!M?'-'+pi:''));
 }
-
+const cite=(t,L,k)=>`— ${t.name}، ${head(L)}${L.d?'، '+L.d:''}${k!=null?'، فقرة '+(k+1):''} (فهرس دروس السيد الأستاذ منير الخباز)`;
+$('ps').addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const k=+b.closest('.pc').dataset.k,t=cur,L=les;
+  if(b.dataset.act==='cp')copy(L.p[k]+'\n'+cite(t,L,k));
+  else if(b.dataset.act==='lk')copy(pageUrl(t.slug+'-'+L.i+'-'+k),'تم نسخ رابط الفقرة');
+  else{if(isSaved(t,L,k)){saved=saved.filter(s=>!(s.s===t.slug&&s.i===L.i&&s.k===k));b.classList.remove('on');toast('أُزيلت من المحفوظ')}
+    else{saved.unshift({s:t.slug,i:L.i,k,h:t.name+' — '+head(L),x:L.p[k].slice(0,400)});b.classList.add('on');toast('حُفظت الفقرة')}store.set('saved',saved.slice(0,500))}
+});
+function drawSaved(){
+  $('slist').innerHTML=saved.length?saved.map((s,j)=>`<div class="pc"><div class="ph"><span>${esc(s.h)} · فقرة ${AR(s.k+1)}</span><span class="a"><button data-open="${j}" aria-label="فتح في الدرس" title="فتح في الدرس">${IC.lk}</button><button data-del="${j}" aria-label="إزالة" title="إزالة">${IC.x}</button></span></div><p>${esc(s.x)}${s.x.length>=400?'…':''}</p></div>`).join(''):'<p class="empty">لم تحفظ فقرات بعد. اضغط علامة الحفظ فوق أي فقرة.</p>';
+}
+$('slist').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
+  if(o){const s=saved[+o.dataset.open],t=T.find(t=>t.slug===s.s);if(t)openLesson(t,s.i,s.k)}
+  if(d){saved.splice(+d.dataset.del,1);store.set('saved',saved);drawSaved()}});
 /* ---------- search ---------- */
 function drawOpts(){
   for(const b of $('om').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===opt.mode);
@@ -282,85 +388,91 @@ function drawOpts(){
 }
 function drawHist(){const h=store.get('hist',[]);$('hist').innerHTML=h.length?'<b>عمليات بحث سابقة</b>'+h.map(x=>`<button type="button" data-hq="${esc(x)}">${esc(x)}</button>`).join(''):''}
 function scopeTopics(){const v=$('scope').value;if(v==='all')return T;if(v.startsWith('s:'))return T.filter(t=>t.section===v.slice(2));return [T[+v.slice(1)]]}
-
-async function runSearch(){
-  const q=$('q').value.trim();if(!q)return;
+async function runSearch(q){
+  q=(q==null?$('q2').value:q).trim();$('q2').value=q;$('q').value=q;
+  show('search');
+  if(!q){$('res').innerHTML='';$('q2').focus();return}
   const M=mkMatcher(q,opt.mode,opt.scope.has('strict'));
   if(!M){toast('اكتب حرفين على الأقل');return}
   {const h=store.get('hist',[]).filter(x=>x!==q);h.unshift(q);store.set('hist',h.slice(0,8));drawHist()}
   const ts=scopeTopics(),need=opt.scope.has('body')?ts.filter(t=>!t.loaded):[];
-  if(need.length){let d=0;$('view').innerHTML='<p class="empty">جاري تحميل النصوص للبحث…</p>';
-    try{await Promise.all(need.map(t=>load(t).then(()=>{d++;$('status').textContent=`جاري تحميل النصوص للبحث… ${AR(d)} من ${AR(need.length)}`})))}catch(e){$('view').innerHTML='<p class="empty">تعذّر تحميل بعض النصوص، أعد المحاولة.</p>';return}}
+  if(need.length){let d=0;$('res').innerHTML='<p class="empty">جاري تحميل النصوص للبحث…</p>';
+    try{await Promise.all(need.map(t=>load(t).then(()=>{d++;$('res').innerHTML=`<p class="empty">جاري تحميل النصوص للبحث… ${AR(d)} من ${AR(need.length)}</p>`})))}catch(e){$('res').innerHTML='<p class="empty">تعذّر تحميل بعض النصوص، أعد المحاولة.</p>';return}}
   const single=ts.length===1,rf=single&&$('rf').value!==''?+$('rf').value:null,rt=single&&$('rt').value!==''?+$('rt').value:null;
   const groups=[];let total=0,paras=0;
   for(const t of ts){
-    const NC=t._nc||(t._nc=[{},{}]),C=NC[M.strict?1:0];
+    const C=(t._nc||(t._nc=[{},{}]))[M.strict?1:0];
     for(const l of t.lessons){
       if(rf!=null&&(l.n==null||l.n<rf))continue;if(rt!=null&&(l.n==null||l.n>rt))continue;
       const hits=[];let cnt=0;
       if(opt.scope.has('heads')){const s=head(l)+' '+(l.d||'');const x=M.strict?s:norm(s);if(M.test(x)){cnt+=M.ranges(x).length;hits.push({k:null,p:s,h:1})}}
-      if(opt.scope.has('body')&&l.p){const key=l.i,arr=C[key]||(C[key]=M.strict?l.p:l.p.map(norm));
+      if(opt.scope.has('body')&&l.p){const arr=C[l.i]||(C[l.i]=M.strict?l.p:l.p.map(norm));
         arr.forEach((x,k)=>{if(M.test(x)){cnt+=M.ranges(x).length;hits.push({k,p:l.p[k]})}})}
       if(hits.length){groups.push({t,l,hits,cnt});total+=cnt;paras+=hits.length}
     }
   }
   if(opt.order==='rank')groups.sort((a,b)=>b.cnt-a.cnt);
-  const flat=[];groups.forEach((g,gi)=>g.hits.forEach((h,hi)=>{h.g=gi;h.f=flat.length;flat.push(h)}));
-  S={q,M,groups,flat,total,paras,last:-1,shown:{},nav:false,scroll:0};
-  showResults();
-  $('status').textContent='البحث يتجاوز التشكيل ويوحّد الهمزات والتاء المربوطة والأرقام. ضع العبارة بين علامتي "" للبحث عنها متصلة.';
+  const flat=[];groups.forEach((g,gi)=>g.hits.forEach(h=>{h.g=gi;h.f=flat.length;flat.push(h)}));
+  S={q,M,groups,flat,total,paras,last:-1,shown:{},nav:false};
+  drawTabs();showResults();
 }
 function showResults(){
-  if(!S)return;les=null;if(cur)drawLessons();S.nav=false;syncNav();
+  if(!S)return;show('search');
   const {groups,M}=S;
-  if(!groups.length){$('view').innerHTML=`<div class="results"><h3>نتائج البحث عن «${esc(S.q)}»</h3><p class="empty">لا توجد نتائج. جرّب «جزء من كلمة» أو «أي كلمة»، أو وسّع نطاق البحث.</p></div>`;$('view').scrollIntoView({block:'start'});return}
-  const nl=groups.length,nt=new Set(groups.map(g=>g.t)).size;
-  let h=`<div class="results"><h3>نتائج البحث عن «${esc(S.q)}»</h3><div class="fsum"><span><b>${AR(S.total)}</b> تطابق في <b>${AR(S.paras)}</b> فقرة، ضمن <b>${AR(nl)}</b> درساً${nt>1?` في <b>${AR(nt)}</b> مواضيع`:''}</span><span class="rtools"><button id="rc">نسخ قائمة النتائج</button><button id="rx">فتح الكل</button></span></div>`;
-  const byT=new Map();groups.forEach((g,gi)=>{if(!byT.has(g.t))byT.set(g.t,[]);byT.get(g.t).push(gi)});
-  const rank=opt.order==='rank';
-  const lessonHTML=(gi,open)=>{const g=groups[gi];return `<details ${open?'open':''} data-g="${gi}"><summary><span>${rank?esc(g.t.name)+' · ':''}${esc(head(g.l))}${g.l.d?` <small>${esc(g.l.d)}</small>`:''}</span><span class="c">${AR(g.cnt)}</span></summary>${g.hits.map(x=>`<button class="res${x.f===S.last?' last':''}" data-f="${x.f}"><div class="snip">${x.h?'<span class="crumb">في العنوان: </span>':''}${hiSnippet(x.p,M)}</div></button>`).join('')}</details>`};
-  const LIM=40;
-  if(rank){const lim=S.shown.r||LIM;h+=groups.slice(0,lim).map((g,gi)=>lessonHTML(gi,gi<5||S.openAll)).join('');if(groups.length>lim)h+=`<button class="more" data-more="r">عرض ${AR(Math.min(LIM,groups.length-lim))} دروس أخرى (باقي ${AR(groups.length-lim)})</button>`}
-  else for(const [t,gis] of byT){const tc=gis.reduce((a,gi)=>a+groups[gi].cnt,0),lim=S.shown[t.slug]||LIM;
-    h+=`<div class="tg"><span>${esc(t.name)}</span><small>${AR(tc)} تطابق في ${AR(gis.length)} درساً</small></div>`+gis.slice(0,lim).map((gi,j)=>lessonHTML(gi,S.openAll||(gis.length<=6)||j<2||groups[gi].hits.some(x=>x.f===S.last))).join('');
-    if(gis.length>lim)h+=`<button class="more" data-more="${t.slug}">عرض ${AR(Math.min(LIM,gis.length-lim))} دروس أخرى (باقي ${AR(gis.length-lim)})</button>`}
-  $('view').innerHTML=h+'</div>';
+  if(!groups.length){$('res').innerHTML=`<p class="empty">لا توجد نتائج لـ«${esc(S.q)}». جرّب «جزء من كلمة» أو «أي كلمة»، أو وسّع نطاق البحث.</p>`;return}
+  const nl=groups.length,nt=new Set(groups.map(g=>g.t)).size,rank=opt.order==='rank',LIM=40;
+  let h=`<div class="fsum"><span><b>${AR(S.total)}</b> تطابق في <b>${AR(S.paras)}</b> فقرة، ضمن <b>${AR(nl)}</b> درساً${nt>1?` في <b>${AR(nt)}</b> مواضيع`:''}</span><span class="rt"><button id="rc">نسخ قائمة النتائج</button><button id="rx">فتح الكل</button></span></div>`;
+  const lessonHTML=(gi,open)=>{const g=groups[gi];return `<details ${open?'open':''}><summary><span>${rank?esc(g.t.name)+' · ':''}${esc(head(g.l))}${g.l.d?` <small>${esc(g.l.d)}</small>`:''}</span><i>${AR(g.cnt)}</i></summary>${g.hits.map(x=>`<button class="res${x.f===S.last?' last':''}" data-f="${x.f}">${x.h?'<em>في العنوان: </em>':''}${hiSnippet(x.p,M)}</button>`).join('')}</details>`};
+  if(rank){const lim=S.shown.r||LIM;h+=groups.slice(0,lim).map((g,gi)=>lessonHTML(gi,gi<5||S.openAll)).join('');if(groups.length>lim)h+=`<button class="more" data-more="r">عرض دروس أخرى (باقي ${AR(groups.length-lim)})</button>`}
+  else{const byT=new Map();groups.forEach((g,gi)=>{if(!byT.has(g.t))byT.set(g.t,[]);byT.get(g.t).push(gi)});
+    for(const [t,gis] of byT){const tc=gis.reduce((a,gi)=>a+groups[gi].cnt,0),lim=S.shown[t.slug]||LIM;
+      h+=`<div class="tg"><span>${esc(t.name)}</span><small>${AR(tc)} تطابق في ${AR(gis.length)} درساً</small></div>`+gis.slice(0,lim).map((gi,j)=>lessonHTML(gi,S.openAll||gis.length<=6||j<2||groups[gi].hits.some(x=>x.f===S.last))).join('');
+      if(gis.length>lim)h+=`<button class="more" data-more="${t.slug}">عرض دروس أخرى (باقي ${AR(gis.length-lim)})</button>`}}
+  $('res').innerHTML=h;
   $('rc').onclick=()=>copy(`نتائج البحث عن «${S.q}» — فهرس دروس السيد الأستاذ منير الخباز\n\n`+groups.map(g=>`${g.t.name} — ${head(g.l)}${g.l.d?' — '+g.l.d:''} (${g.cnt})`).join('\n'));
-  $('rx').onclick=()=>{S.openAll=true;S.shown={};for(const t of T)S.shown[t.slug]=1e6;S.shown.r=1e6;showResults()};
-  const last=$('view').querySelector('.res.last');if(last)last.scrollIntoView({block:'center'});else $('view').scrollIntoView({block:'start'});
+  $('rx').onclick=()=>{S.openAll=true;S.shown={r:1e6};for(const t of T)S.shown[t.slug]=1e6;showResults()};
+  const last=$('res').querySelector('.res.last');if(last)last.scrollIntoView({block:'center'});
 }
-async function showHit(f){
-  const x=S.flat[f];if(!x)return;S.last=f;S.nav=true;const g=S.groups[x.g];
-  await openLesson(g.t,g.l.i,x.k,S.M);S.nav=true;syncNav();
-}
-function syncNav(){const on=!!(S&&S.nav&&S.flat.length);$('fnav').hidden=!on;if(on){$('fnc').textContent=AR(S.last+1)+' / '+AR(S.flat.length);$('fnq').textContent='«'+S.q+'»'}}
+async function showHit(f){const x=S.flat[f];if(!x)return;S.last=f;const g=S.groups[x.g];await openLesson(g.t,g.l.i,x.k,S.M);S.nav=true;syncNav()}
+function syncNav(){const on=!!(S&&S.nav&&view==='read'&&S.flat.length);$('fnav').hidden=!on;if(on){$('fnc').textContent=AR(S.last+1)+' / '+AR(S.flat.length);$('fnq').textContent='«'+S.q+'»'}}
 
 /* ---------- events ---------- */
+$('qf').addEventListener('submit',e=>{e.preventDefault();runSearch($('q').value)});
 $('sform').addEventListener('submit',e=>{e.preventDefault();runSearch()});
 $('om').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.mode=v;store.set('mode',v);drawOpts();if(S)runSearch()};
 $('os').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.scope.has(v)?opt.scope.delete(v):opt.scope.add(v);if(!opt.scope.has('body')&&!opt.scope.has('heads'))opt.scope.add('body');store.set('scope',[...opt.scope]);drawOpts();if(S)runSearch()};
 $('oo').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;opt.order=v;store.set('order',v);drawOpts();if(S)showResults()};
 $('scope').onchange=()=>{drawOpts();if(S)runSearch()};
-$('hist').onclick=e=>{const b=e.target.closest('[data-hq]');if(b){$('q').value=b.dataset.hq;runSearch()}};
-$('topics').addEventListener('click',e=>{const b=e.target.closest('.topic');if(b){const t=T[+b.dataset.i];openTopic(t);openLesson(t,t.lessons[0].i)}});
-$('lessons').addEventListener('click',e=>{const b=e.target.closest('.les');if(b)openLesson(cur,+b.dataset.i)});
-$('lf').addEventListener('input',()=>cur&&drawLessons());
-$('view').addEventListener('click',e=>{
-  const c=e.target.closest('.cp');if(c&&les&&les.p){copy(les.p[+c.dataset.k]);return}
-  const r=e.target.closest('.res');if(r){showHit(+r.dataset.f);return}
-  const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;S.shown[k]=(S.shown[k]||40)+40;showResults()}
-});
+$('hist').onclick=e=>{const b=e.target.closest('[data-hq]');if(b)runSearch(b.dataset.hq)};
+$('res').addEventListener('click',e=>{const r=e.target.closest('.res');if(r){showHit(+r.dataset.f);return}const m=e.target.closest('[data-more]');if(m){const k=m.dataset.more;S.shown[k]=(S.shown[k]||40)+40;showResults()}});
+$('tlist').addEventListener('click',e=>{const b=e.target.closest('.tcard');if(b){const t=T[+b.dataset.i];openLesson(t,t.lessons[0].i)}});
+$('ll').addEventListener('click',e=>{const b=e.target.closest('.lr');if(b){openLesson(cur,+b.dataset.i);if(innerWidth<=900)$('rd').classList.remove('showtoc')}});
+$('lf').addEventListener('input',()=>cur&&drawToc());
+$('rail').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v;
+  if(v==='read'){if(cur)openLesson(cur,les.i);else{const t=T[0];openLesson(t,t.lessons[0].i)}}
+  else if(v==='search'){if(S)showResults();else{show('search');$('q2').focus()}}else show(v)};
+$('tabs').onclick=e=>{if(e.target.closest('[data-close]')){cur=null;les=null;show('topics');return}const b=e.target.closest('[data-t]');if(!b)return;const v=b.dataset.t;if(v==='read')openLesson(cur,les.i);else if(v==='search')showResults();else show(v)};
+$('btoc').onclick=()=>{const rd=$('rd');if(innerWidth<=900){rd.classList.toggle('showtoc')}else{rd.classList.toggle('notoc');store.set('notoc',rd.classList.contains('notoc'))}$('btoc').setAttribute('aria-pressed',innerWidth<=900?rd.classList.contains('showtoc'):!rd.classList.contains('notoc'))};
+if(store.get('notoc',false))$('rd').classList.add('notoc');
+$('bfs').onclick=()=>{fsi=(fsi+1)%FS.length;store.set('fsi',fsi);applyFs();toast('حجم الخط: '+AR(FS[fsi]))};
+$('bcp').onclick=()=>les&&les.p&&copy(`${cur.name} — ${head(les)}${les.d?' — '+les.d:''}\n\n`+les.p.join('\n\n')+'\n\n'+cite(cur,les,null),'تم نسخ الدرس كاملاً');
+$('blk').onclick=()=>les&&copy(pageUrl(cur.slug+'-'+les.i),'تم نسخ رابط الدرس');
+$('bpv').onclick=()=>{const k=cur.lessons.indexOf(les);if(k>0)openLesson(cur,cur.lessons[k-1].i)};
+$('bnx').onclick=()=>{const k=cur.lessons.indexOf(les);if(k<cur.lessons.length-1)openLesson(cur,cur.lessons[k+1].i)};
+$('theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';store.set('theme',d?'dark':'light');applyTheme(d?'dark':'light')};
 $('fnn').onclick=()=>S&&showHit((S.last+1)%S.flat.length);
 $('fnp').onclick=()=>S&&showHit((S.last-1+S.flat.length)%S.flat.length);
 $('fnl').onclick=showResults;
-$('fnx').onclick=()=>{if(S)S.nav=false;syncNav();for(const m of $('view').querySelectorAll('.body mark'))m.replaceWith(...m.childNodes)};
+$('fnx').onclick=()=>{if(S)S.nav=false;syncNav();for(const m of $('ps').querySelectorAll('mark'))m.replaceWith(...m.childNodes)};
 
 function route(){
-  const m=location.hash.match(/^#([a-z]+)-(\d+)$/);
-  if(m){const t=T.find(t=>t.slug===m[1]);if(t)return openLesson(t,+m[2])}
-  openTopic(T[0]);openLesson(T[0],T[0].lessons[0].i);
+  const h=location.hash.slice(1);
+  const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);
+  if(m){const t=T.find(t=>t.slug===m[1]);if(t)return openLesson(t,+m[2],m[3]!=null?+m[3]:null)}
+  if(['search','saved','about'].includes(h))return show(h);
+  show('topics');
 }
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);if(m&&cur&&m[1]===cur.slug&&les&&+m[2]===les.i&&m[3]==null)return;route()});
 
 (async()=>{
   drawOpts();drawHist();
@@ -369,9 +481,10 @@ addEventListener('hashchange',route);
     const secs=[...new Set(T.map(t=>t.section))];
     $('scope').innerHTML='<option value="all">كل المواضيع</option><optgroup label="الأقسام">'+secs.map(s=>`<option value="s:${esc(s)}">قسم ${esc(s)} كاملاً</option>`).join('')+'</optgroup><optgroup label="المواضيع">'+T.map((t,i)=>`<option value="t${i}">${esc(t.name)}</option>`).join('')+'</optgroup>';
     const nl=T.reduce((a,t)=>a+t.lessons.length,0),np=T.reduce((a,t)=>a+t.lessons.reduce((b,l)=>b+l.c,0),0);
-    $('status').textContent=`${AR(T.length)} موضوعاً · ${AR(nl)} درساً · ${AR(np)} فقرة. البحث يتجاوز التشكيل ويوحّد الهمزات.`;
-    route();
-  }catch(e){$('status').textContent='تعذّر تحميل الفهرس.';$('view').innerHTML='<p class="empty">تعذّر تحميل الفهرس، أعد تحميل الصفحة.</p>'}
+    $('stats').textContent=`${AR(T.length)} موضوعاً · ${AR(nl)} درساً · ${AR(np)} فقرة. اختر موضوعاً للقراءة، أو ابحث في النصوص كلها من الأعلى.`;
+    $('kp').innerHTML=[[T.length,'موضوعاً'],[nl,'درساً'],[np,'فقرة']].map(([n,s])=>`<div><b>${AR(n)}</b><small>${s}</small></div>`).join('');
+    drawTopics();route();
+  }catch(e){$('tlist').innerHTML='<p class="empty">تعذّر تحميل الفهرس، أعد تحميل الصفحة.</p>';show('topics')}
 })();
 }
 </script>
