@@ -96,6 +96,9 @@ svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .tb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid var(--line);background:var(--sf);position:sticky;top:63px;z-index:10}
 .tb .g{display:flex;gap:2px;align-items:center}
 .tb .ib[aria-pressed=true]{background:var(--accbg);color:var(--acc)}
+.jf{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute)}
+.jf input{width:64px;min-height:36px;border:1px solid var(--line);border-radius:999px;background:var(--card);text-align:center;font-size:16px;color:var(--ink);padding:0 6px}
+.jf input:focus{outline:none;border-color:var(--acc)}
 .tb .cnt{font-size:13px;color:var(--mute);padding:0 6px;white-space:nowrap}
 .rd{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,330px);align-items:start}
 .rd.notoc{grid-template-columns:minmax(0,1fr)}
@@ -147,7 +150,7 @@ mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 1px}
           <a class="ib" id="bdl" aria-label="تنزيل ملف الدرس الأصلي" title="تنزيل ملف الدرس الأصلي"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19h14"/></svg></a>
           <button class="ib" id="blk" aria-label="نسخ رابط الدرس" title="نسخ رابط الدرس"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
         </div>
-        <div class="g"><button class="ib" id="bpv" aria-label="الدرس السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span class="cnt" id="cnt"></span><button class="ib" id="bnx" aria-label="الدرس التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
+        <div class="g"><button class="ib" id="bpv" aria-label="الدرس السابق"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><form class="jf" id="jf"><label for="jn">الدرس</label><input id="jn" type="text" inputmode="numeric" enterkeyhint="go" autocomplete="off" aria-label="اكتب رقم الدرس للانتقال إليه"><span class="cnt" id="cnt"></span></form><button class="ib" id="bnx" aria-label="الدرس التالي"><svg class="i" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div>
       </div>
       <div class="rd" id="rd">
         <aside class="toc"><h3 id="toch">دروس الموضوع</h3><div class="tdl" id="tdl"></div><div class="tf"><input id="lf" type="search" placeholder="تصفية بالرقم أو العنوان أو التاريخ" aria-label="تصفية الدروس"></div><div class="ll" id="ll"></div></aside>
@@ -374,7 +377,7 @@ async function openLesson(t,i,pi,M){
   show('read');drawToc();
   if(!t.loaded){$('ps').innerHTML='<p class="hint">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('ps').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
   const L=les,k=t.lessons.indexOf(L),prev=t.lessons[k-1],next=t.lessons[k+1];
-  $('cnt').textContent=AR(k+1)+' / '+AR(t.lessons.length);
+  {const ns=t.lessons.filter(l=>l.n!=null).map(l=>l.n2||l.n);$('jn').value=L.n!=null?L.n:'';$('jn').placeholder=L.n!=null?'':'—';$('cnt').textContent=ns.length?'من '+AR(Math.max(...ns)):AR(k+1)+' / '+AR(t.lessons.length)}
   $('bpv').disabled=!prev;$('bnx').disabled=!next;
   {const ext=L.o?'pdf':'docx',a=$('bdl');a.href='f/'+String(L.m).padStart(6,'0')+'.'+ext;a.setAttribute('download',`${t.name} - ${(head(L)||'درس').replace(/[\\/:*?"<>|]/g,'')}.${ext}`);a.title=a.ariaLabel=L.o?'تنزيل ملف الدرس الأصلي (PDF)':'تنزيل ملف الدرس الأصلي (Word)'}
   $('ps').innerHTML=`<div class="lh"><small>${esc(t.section)} · ${esc(t.name)}${L.d?' · '+esc(L.d):''}</small><h2>${esc(head(L))||esc(t.name)}</h2></div>
@@ -481,6 +484,13 @@ if(store.get('notoc',false))$('rd').classList.add('notoc');
 $('bfs').onclick=()=>{fsi=(fsi+1)%FS.length;store.set('fsi',fsi);applyFs();toast('حجم الخط: '+AR(FS[fsi]))};
 $('bcp').onclick=()=>les&&les.p&&copy(`${cur.name} — ${head(les)}${les.d?' — '+les.d:''}\n\n`+les.p.join('\n\n')+'\n\n'+cite(cur,les,null),'تم نسخ الدرس كاملاً');
 $('blk').onclick=()=>les&&copy(pageUrl(cur.slug+'-'+les.m),'تم نسخ رابط الدرس');
+$('jf').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;
+  const v=+String($('jn').value).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/\D/g,'');if(!v){$('jn').select();return}
+  const ls=cur.lessons.filter(l=>l.n!=null);
+  let l=ls.find(l=>l.n===v&&!l.kh)||ls.find(l=>l.n<=v&&(l.n2||l.n)>=v)||ls.find(l=>l.n===v);
+  if(!l){l=ls.find(l=>l.n>v)||ls[ls.length-1];if(l)toast(`الدرس ${AR(v)} غير منشور في القناة، فُتح أقرب درس بعده`)}
+  if(l){$('jn').blur();openLesson(cur,l.i)}});
+$('jn').addEventListener('focus',()=>$('jn').select());
 $('bpv').onclick=()=>{const k=cur.lessons.indexOf(les);if(k>0)openLesson(cur,cur.lessons[k-1].i)};
 $('bnx').onclick=()=>{const k=cur.lessons.indexOf(les);if(k<cur.lessons.length-1)openLesson(cur,cur.lessons[k+1].i)};
 $('theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';store.set('theme',d?'dark':'light');applyTheme(d?'dark':'light')};
