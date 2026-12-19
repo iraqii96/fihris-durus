@@ -355,7 +355,7 @@ function drawToc(){
   $('ll').innerHTML=rows.map(l=>`<button class="lr" data-i="${l.i}" aria-current="${l===les}"><span>${l.n==null?esc(l.t||'—'):'الدرس '+AR(l.n)}${l.n!=null&&l.t?' · '+esc(l.t):''}${l.d?`<small>${esc(l.d)}</small>`:''}</span><i>${AR(l.c)}</i></button>`).join('')||'<p class="empty">لا توجد دروس مطابقة</p>';
   const a=$('ll').querySelector('[aria-current=true]');if(a)a.scrollIntoView({block:'nearest'});
 }
-const isSaved=(t,l,k)=>saved.some(s=>s.s===t.slug&&s.i===l.i&&s.k===k);
+const isSaved=(t,l,k)=>saved.some(s=>s.s===t.slug&&(s.m?s.m===l.m:s.i===l.i)&&s.k===k);
 async function openLesson(t,i,pi,M){
   const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];
   if(changed)$('lf').value='';
@@ -375,21 +375,21 @@ async function openLesson(t,i,pi,M){
   const el=pi!=null&&$('ps').querySelector(`.pc[data-k="${pi}"]`);
   if(el){el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}else scrollTo({top:0});
   if(!M&&S)S.nav=false;syncNav();
-  setHash(t.slug+'-'+L.i+(pi!=null&&!M?'-'+pi:''));
+  setHash(t.slug+'-'+L.m+(pi!=null&&!M?'-'+pi:''));
 }
 const cite=(t,L,k)=>`— ${t.name}، ${head(L)}${L.d?'، '+L.d:''}${k!=null?'، فقرة '+(k+1):''} (فهرس دروس السيد الأستاذ منير الخباز)`;
 $('ps').addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const k=+b.closest('.pc').dataset.k,t=cur,L=les;
   if(b.dataset.act==='cp')copy(L.p[k]+'\n'+cite(t,L,k));
-  else if(b.dataset.act==='lk')copy(pageUrl(t.slug+'-'+L.i+'-'+k),'تم نسخ رابط الفقرة');
-  else{if(isSaved(t,L,k)){saved=saved.filter(s=>!(s.s===t.slug&&s.i===L.i&&s.k===k));b.classList.remove('on');toast('أُزيلت من المحفوظ')}
-    else{saved.unshift({s:t.slug,i:L.i,k,h:t.name+' — '+head(L),x:L.p[k].slice(0,400)});b.classList.add('on');toast('حُفظت الفقرة')}store.set('saved',saved.slice(0,500))}
+  else if(b.dataset.act==='lk')copy(pageUrl(t.slug+'-'+L.m+'-'+k),'تم نسخ رابط الفقرة');
+  else{if(isSaved(t,L,k)){saved=saved.filter(s=>!(s.s===t.slug&&(s.m?s.m===L.m:s.i===L.i)&&s.k===k));b.classList.remove('on');toast('أُزيلت من المحفوظ')}
+    else{saved.unshift({s:t.slug,i:L.i,m:L.m,k,h:t.name+' — '+head(L),x:L.p[k].slice(0,400)});b.classList.add('on');toast('حُفظت الفقرة')}store.set('saved',saved.slice(0,500))}
 });
 function drawSaved(){
   $('slist').innerHTML=saved.length?saved.map((s,j)=>`<div class="pc"><div class="ph"><span>${esc(s.h)} · فقرة ${AR(s.k+1)}</span><span class="a"><button data-open="${j}" aria-label="فتح في الدرس" title="فتح في الدرس">${IC.lk}</button><button data-del="${j}" aria-label="إزالة" title="إزالة">${IC.x}</button></span></div><p>${esc(s.x)}${s.x.length>=400?'…':''}</p></div>`).join(''):'<p class="empty">لم تحفظ فقرات بعد. اضغط علامة الحفظ فوق أي فقرة.</p>';
 }
 $('slist').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),d=e.target.closest('[data-del]');
-  if(o){const s=saved[+o.dataset.open],t=T.find(t=>t.slug===s.s);if(t)openLesson(t,s.i,s.k)}
+  if(o){const s=saved[+o.dataset.open],t=T.find(t=>t.slug===s.s);if(t){const l=(s.m&&t.lessons.find(l=>l.m===s.m))||t.lessons.find(l=>l.i===s.i);if(l)openLesson(t,l.i,s.k)}}
   if(d){saved.splice(+d.dataset.del,1);store.set('saved',saved);drawSaved()}});
 /* ---------- search ---------- */
 function drawOpts(){
@@ -468,7 +468,7 @@ $('btoc').onclick=()=>{const rd=$('rd');if(innerWidth<=900){rd.classList.toggle(
 if(store.get('notoc',false))$('rd').classList.add('notoc');
 $('bfs').onclick=()=>{fsi=(fsi+1)%FS.length;store.set('fsi',fsi);applyFs();toast('حجم الخط: '+AR(FS[fsi]))};
 $('bcp').onclick=()=>les&&les.p&&copy(`${cur.name} — ${head(les)}${les.d?' — '+les.d:''}\n\n`+les.p.join('\n\n')+'\n\n'+cite(cur,les,null),'تم نسخ الدرس كاملاً');
-$('blk').onclick=()=>les&&copy(pageUrl(cur.slug+'-'+les.i),'تم نسخ رابط الدرس');
+$('blk').onclick=()=>les&&copy(pageUrl(cur.slug+'-'+les.m),'تم نسخ رابط الدرس');
 $('bpv').onclick=()=>{const k=cur.lessons.indexOf(les);if(k>0)openLesson(cur,cur.lessons[k-1].i)};
 $('bnx').onclick=()=>{const k=cur.lessons.indexOf(les);if(k<cur.lessons.length-1)openLesson(cur,cur.lessons[k+1].i)};
 $('theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';store.set('theme',d?'dark':'light');applyTheme(d?'dark':'light')};
@@ -480,11 +480,11 @@ $('fnx').onclick=()=>{if(S)S.nav=false;syncNav();for(const m of $('ps').querySel
 function route(){
   const h=location.hash.slice(1);
   const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);
-  if(m){const t=T.find(t=>t.slug===m[1]);if(t)return openLesson(t,+m[2],m[3]!=null?+m[3]:null)}
+  if(m){const t=T.find(t=>t.slug===m[1]);if(t){const l=t.lessons.find(l=>l.m===+m[2])||t.lessons.find(l=>l.i===+m[2]);if(l)return openLesson(t,l.i,m[3]!=null?+m[3]:null)}}
   if(['search','saved','about'].includes(h))return show(h);
   show('topics');
 }
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);if(m&&cur&&m[1]===cur.slug&&les&&+m[2]===les.i&&m[3]==null)return;route()});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);if(m&&cur&&m[1]===cur.slug&&les&&+m[2]===les.m&&m[3]==null)return;route()});
 
 (async()=>{
   drawOpts();drawHist();

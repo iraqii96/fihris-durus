@@ -1,0 +1,61 @@
+name: تحديث الدروس من القناة
+
+on:
+  schedule:
+    - cron: '23 */3 * * *'   # كل ثلاث ساعات
+  workflow_dispatch:          # تشغيل يدوي من تبويب Actions
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: تثبيت الأدوات
+        run: |
+          pip install telethon==1.46.0 python-docx==1.2.0 playwright
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara poppler-utils
+
+      - name: جلب المنشورات الجديدة
+        id: fetch
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python tools/fetch.py
+
+      - name: بناء الفهرس وملفات التنزيل
+        if: steps.fetch.outputs.changed == '1'
+        run: |
+          python tools/build.py
+          npm install --no-save docx@9.8.1
+          node tools/mkdocx.js
+          for f in dl/*.docx; do zip -dq "$f" '*/' || true; done
+          python -m playwright install --with-deps chromium
+          python tools/mkpdf.py
+
+      - name: رفع التحديث
+        if: steps.fetch.outputs.changed == '1'
+        run: |
+          git config user.name "iraqii96"
+          git config user.email "iraqii96@users.noreply.github.com"
+          git add -A
+          git commit -m "تحديث تلقائي: دروس جديدة من القناة" || exit 0
+          git push
+          gh api -X POST repos/${{ github.repository }}/pages/builds || true
+        env:
+          GH_TOKEN: ${{ github.token }}
