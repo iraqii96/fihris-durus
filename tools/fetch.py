@@ -38,8 +38,12 @@ async def main():
     known = {m['id'] for m in M}
     last = max(known)
     changed = False
-    client = TelegramClient(StringSession(os.environ['TG_SESSION']),
-                            int(os.environ['TG_API_ID']), os.environ['TG_API_HASH'])
+    raw = os.environ['TG_SESSION']
+    sess = ''.join(re.findall(r'[A-Za-z0-9+/=_-]', raw))
+    if not sess.startswith('1') or len(sess) < 300:
+        raise SystemExit(f'قيمة TG_SESSION ناقصة أو منسوخة غلط (طولها {len(sess)} حرف، والمفروض حوالي 350 وتبدي بالرقم 1). انسخها كاملة من ملف أسرار_GitHub.txt')
+    client = TelegramClient(StringSession(sess),
+                            int(re.sub(r'\D', '', os.environ['TG_API_ID'])), os.environ['TG_API_HASH'].strip())
     await client.connect()
     if not await client.is_user_authorized():
         raise SystemExit('جلسة تلغرام غير صالحة: أنشئ TG_SESSION من جديد')
