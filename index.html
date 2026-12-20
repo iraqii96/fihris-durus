@@ -37,10 +37,14 @@ a{color:var(--acc)}
 .qs button:hover,.ib:hover{background:var(--pill);color:var(--ink)}
 svg.i{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:720px){.top{position:static;flex-wrap:wrap;gap:8px;padding:8px 12px}.brand{flex:1}.qs{order:3;flex:1 1 100%;max-width:none}}
+#bback{background:var(--accbg);color:var(--acc)}
+@media(max-width:720px){#bback{position:fixed;z-index:26;bottom:74px;inset-inline-end:14px;width:52px;height:52px;background:var(--acc);color:var(--onacc);box-shadow:0 6px 18px rgba(0,0,0,.25)}#bback svg.i{width:26px;height:26px}}
+#bback[hidden]{display:none}
 .note{background:var(--sf);border-bottom:1px solid var(--line);padding:7px 16px;font-size:12.5px;line-height:1.75;color:var(--mute)}
 .note b{color:var(--acc)}
 </style>
 <header class="top">
+  <button class="ib" id="bback" hidden aria-label="رجوع" title="رجوع"><svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
   <a class="brand" href="#topics"><b>فهرس دروس السيد الأستاذ منير الخباز <span>(دامت بركاته)</span></b><small>تفريغات الدروس مرتبة حسب الموضوع</small></a>
   <form class="qs" id="qf" role="search"><input id="q" type="search" placeholder="ابحث في نصوص الدروس…" autocomplete="off" enterkeyhint="search" aria-label="البحث في الدروس"><button type="submit" aria-label="بحث"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button></form>
   <button class="ib" id="theme" aria-label="الوضع الليلي" title="الوضع الليلي"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
@@ -332,9 +336,33 @@ function markAll(el,M){
 
 
 /* ---------- views ---------- */
-function setHash(h){if(location.hash!=='#'+h)history.replaceState(null,'','#'+h)}
+/* التنقل بالتسلسل: كل انتقال يُسجَّل، والرجوع يرجع خطوة خطوة لنفس المكان ونفس موضع التمرير */
+let booting=true,popping=false,pend=null,handled=null;const hstack=[];
+function mark(){if(!pend)pend={h:location.hash,y:scrollY}}
+function syncBack(){$('bback').hidden=!hstack.length}
+function setHash(h){
+  const prev=pend;pend=null;
+  if(location.hash==='#'+h)return;
+  if(booting||popping){try{history.replaceState(history.state,'','#'+h)}catch(e){}return}
+  const p=prev||{h:location.hash,y:scrollY};
+  hstack.push(p);
+  try{history.replaceState({y:p.y},'');history.pushState(null,'','#'+h)}catch(e){}
+  syncBack();
+}
+async function restore(y){
+  popping=true;handled=location.hash;
+  try{await route()}catch(e){}finally{popping=false}
+  if(y!=null)requestAnimationFrame(()=>scrollTo(0,y));
+  syncBack();
+}
+function goBack(){
+  if(!hstack.length)return;const before=location.hash;
+  try{history.back()}catch(e){}
+  setTimeout(()=>{if(location.hash===before&&hstack.length){const p=hstack.pop();try{history.replaceState(null,'',p.h||'#topics')}catch(e){}restore(p.y)}},400);
+}
+addEventListener('popstate',e=>{const p=hstack.pop();const y=e.state&&e.state.y!=null?e.state.y:(p&&p.y);restore(y)});
 function show(v){
-  view=v;for(const s of ['topics','read','search','saved','about'])$('v'+s).hidden=s!==v;
+  mark();view=v;for(const s of ['topics','read','search','saved','about'])$('v'+s).hidden=s!==v;
   for(const b of $('rail').querySelectorAll('button'))b.setAttribute('aria-current',b.dataset.v===v);
   drawTabs();if(v!=='read'&&S)S.nav=false;syncNav();
   if(v==='saved')drawSaved();
@@ -379,7 +407,7 @@ function drawToc(){
 }
 const isSaved=(t,l,k)=>saved.some(s=>s.s===t.slug&&(s.m?s.m===l.m:s.i===l.i)&&s.k===k);
 async function openLesson(t,i,pi,M){
-  const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];rememberTab(t,les);
+  mark();const changed=t!==cur;cur=t;les=t.lessons.find(l=>l.i===i)||t.lessons[0];rememberTab(t,les);
   if(changed)$('lf').value='';
   show('read');drawToc();
   if(!t.loaded){$('ps').innerHTML='<p class="hint">جاري تحميل دروس الموضوع…</p>';try{await load(t)}catch(e){$('ps').innerHTML='<p class="empty">تعذّر التحميل، أعد المحاولة.</p>';return}}
@@ -507,6 +535,7 @@ $('jf').addEventListener('submit',e=>{e.preventDefault();if(!cur)return;
 $('jn').addEventListener('focus',()=>$('jn').select());
 $('bpv').onclick=()=>{const k=cur.lessons.indexOf(les);if(k>0)openLesson(cur,cur.lessons[k-1].i)};
 $('bnx').onclick=()=>{const k=cur.lessons.indexOf(les);if(k<cur.lessons.length-1)openLesson(cur,cur.lessons[k+1].i)};
+$('bback').onclick=goBack;
 $('theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';store.set('theme',d?'dark':'light');applyTheme(d?'dark':'light')};
 $('fnn').onclick=()=>S&&showHit((S.last+1)%S.flat.length);
 $('fnp').onclick=()=>S&&showHit((S.last-1+S.flat.length)%S.flat.length);
@@ -517,10 +546,11 @@ function route(){
   const h=location.hash.slice(1);
   const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);
   if(m){const t=T.find(t=>t.slug===m[1]);if(t){const l=t.lessons.find(l=>l.m===+m[2])||t.lessons.find(l=>l.i===+m[2]);if(l)return openLesson(t,l.i,m[3]!=null?+m[3]:null)}}
+  if(h==='search'&&S)return showResults();
   if(['search','saved','about'].includes(h))return show(h);
   show('topics');
 }
-addEventListener('hashchange',()=>{const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);if(m&&cur&&m[1]===cur.slug&&les&&+m[2]===les.m&&m[3]==null)return;route()});
+addEventListener('hashchange',()=>{if(location.hash===handled){handled=null;return}handled=null;const h=location.hash.slice(1);const m=h.match(/^([a-z]+)-(\d+)(?:-(\d+))?$/);if(m&&cur&&m[1]===cur.slug&&les&&+m[2]===les.m&&m[3]==null)return;route()});
 
 (async()=>{
   drawOpts();drawHist();
@@ -531,8 +561,8 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);const m=h.matc
     const nl=T.reduce((a,t)=>a+t.lessons.length,0),np=T.reduce((a,t)=>a+t.lessons.reduce((b,l)=>b+l.c,0),0);
     $('stats').textContent=`${AR(T.length)} موضوعاً · ${AR(nl)} درساً · ${AR(np)} فقرة. اختر موضوعاً للقراءة، أو ابحث في النصوص كلها من الأعلى.`;
     $('kp').innerHTML=[[T.length,'موضوعاً'],[nl,'درساً'],[np,'فقرة']].map(([n,s])=>`<div><b>${AR(n)}</b><small>${s}</small></div>`).join('');
-    drawTopics();route();
-  }catch(e){$('tlist').innerHTML='<p class="empty">تعذّر تحميل الفهرس، أعد تحميل الصفحة.</p>';show('topics')}
+    drawTopics();try{await route()}finally{booting=false}
+  }catch(e){booting=false;$('tlist').innerHTML='<p class="empty">تعذّر تحميل الفهرس، أعد تحميل الصفحة.</p>';show('topics')}
 })();
 }
 </script>
