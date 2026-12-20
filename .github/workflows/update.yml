@@ -2,7 +2,7 @@ name: تحديث الدروس من القناة
 
 on:
   schedule:
-    - cron: '23 */3 * * *'   # كل ثلاث ساعات
+    - cron: '23 * * * *'   # كل ساعة
   workflow_dispatch:          # تشغيل يدوي من تبويب Actions
 
 permissions:
